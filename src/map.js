@@ -1,5 +1,5 @@
 import L from "leaflet";
-import { reducedMotion, formatDate, sleep } from "./util.js";
+import { reducedMotion, formatDate, sleep, isMobile } from "./util.js";
 
 /**
  * 地圖顏色讀自 tokens.css。部分手機瀏覽器（例如 iOS 內建瀏覽器）執行程式時樣式表可能還沒套用，
@@ -108,6 +108,37 @@ export class TravelMap {
     this.map.on("zoomend", syncZoom);
     this.fitWorld(false);
     syncZoom();
+    this.setupHoverZoom(route.hover_zoom || []);
+  }
+
+  /** 世界視角時，游標停在密集區（如歐洲）一下就自動放大；區域在 route.json 的 hover_zoom 設定 */
+  setupHoverZoom(regions) {
+    if (!regions.length || isMobile() || !window.matchMedia("(hover: hover)").matches) return;
+    const boxes = regions.map((r) => {
+      const b = L.latLngBounds(r.bounds);
+      const rect = L.rectangle(b, { interactive: false, renderer: this.routeRenderer, color: COLOR.coast, weight: 1, opacity: 0.6, dashArray: "4 5", fill: false })
+        .bindTooltip(r.hint || `游標停留放大${r.name}`, { permanent: true, direction: "top", className: "hover-zone__hint", offset: [0, -2] })
+        .addTo(this.map);
+      const sync = () => rect.setStyle({ opacity: this.map.getZoom() < (r.max_zoom || 3) ? 0.6 : 0 });
+      this.map.on("zoomend", sync);
+      sync();
+      return { ...r, b };
+    });
+    let timer = null, target = null;
+    const cancel = () => { clearTimeout(timer); timer = null; target = null; };
+    this.map.on("mousemove", (e) => {
+      if (this.playing || !e.latlng) return cancel();
+      const hit = boxes.find((r) => this.map.getZoom() < (r.max_zoom || 3) && r.b.contains(e.latlng));
+      if (!hit) return cancel();
+      if (target === hit) return;
+      cancel();
+      target = hit;
+      timer = setTimeout(() => {
+        this.map.flyToBounds(hit.b, { duration: 0.9, easeLinearity: 0.25, ...this.framePadding() });
+        cancel();
+      }, hit.delay || 600);
+    });
+    this.map.on("mouseout movestart", cancel);
   }
 
   /** 「主畫面」按鈕：回到完整路線的最佳大小與位置 */
