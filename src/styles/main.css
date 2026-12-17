@@ -532,3 +532,6 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
 .btn--speed.is-on { background: var(--c-ink); color: var(--c-bg); border-color: var(--c-ink); }
 @media (max-width: 720px) { .brand__about { font-size: 0.72rem; padding: 0 8px; } }
 @media (max-width: 720px) { .player { gap: 6px; } .player .btn--small { padding: 4px 8px; font-size: 0.85rem; } }
+.ab-names { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.ab-names span { font-family: var(--f-serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.1em; }
+.ab-course-note { margin: var(--space-3) 0 0; font-size: 0.8rem; color: var(--c-muted); }
