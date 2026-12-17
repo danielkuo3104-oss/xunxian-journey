@@ -59,7 +59,8 @@
     "maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E6%B8%AF",
     "maps_label": "在 Google 地圖查看今日基隆港",
     "notes": "1928 年 11 月 8 日返抵基隆（陳岫傑引《臺灣民報》；許雪姬研究記為 11 月 10 日）。",
-    "label_world": true
+    "label_world": true,
+    "label_dir": "top"
   },
   {
     "id": "xiamen",

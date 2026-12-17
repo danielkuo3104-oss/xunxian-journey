@@ -51,6 +51,10 @@ async function init() {
     route,
     land,
     onSelect: (p) => openPlace(p),
+    onHome: () => {
+      map.finish();
+      panel.close();
+    },
     onStatus: (s) => {
       document.body.classList.toggle("is-playing", s.state === "playing" || s.state === "paused");
       if (s.state === "playing") {

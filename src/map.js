@@ -62,12 +62,13 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * Math.cos(((a[0] +
 const easeInOut = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
 
 export class TravelMap {
-  constructor(el, { places, route, land, onSelect, onStatus }) {
+  constructor(el, { places, route, land, onSelect, onStatus, onHome }) {
     this.places = places;
     this.byId = Object.fromEntries(places.map((p) => [p.id, p]));
     this.route = route;
     this.onSelect = onSelect;
     this.onStatus = onStatus || (() => {});
+    this.onHome = onHome;
     this.markers = {};
     this.playing = false;
     this.paused = false;
@@ -77,7 +78,7 @@ export class TravelMap {
 
     this.map = L.map(el, {
       zoomSnap: 0.25,
-      minZoom: 1.25,
+      minZoom: 0.75,
       maxZoom: 8,
       zoomControl: true,
       attributionControl: true,
@@ -86,6 +87,7 @@ export class TravelMap {
     this.map.attributionControl.setPrefix(false);
     this.map.attributionControl.addAttribution("地圖：Natural Earth");
     this.map.zoomControl.setPosition("topleft");
+    this.addHomeControl();
 
     this.drawLand(land);
     this.computePositions();
@@ -97,6 +99,30 @@ export class TravelMap {
     this.map.on("zoomend", syncZoom);
     this.fitWorld(false);
     syncZoom();
+  }
+
+  /** 「主畫面」按鈕：回到完整路線的最佳大小與位置 */
+  addHomeControl() {
+    const Home = L.Control.extend({
+      options: { position: "topleft" },
+      onAdd: () => {
+        const bar = L.DomUtil.create("div", "leaflet-bar home-control");
+        const btn = L.DomUtil.create("a", "home-control__btn", bar);
+        btn.href = "#";
+        btn.title = "主畫面：回到完整路線";
+        btn.setAttribute("role", "button");
+        btn.setAttribute("aria-label", "主畫面：回到完整路線");
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h5v-6h3v6h5V9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>主畫面</span>';
+        L.DomEvent.disableClickPropagation(bar);
+        L.DomEvent.on(btn, "click", (e) => {
+          L.DomEvent.preventDefault(e);
+          this.onHome?.();
+          this.fitWorld(true);
+        });
+        return bar;
+      },
+    });
+    new Home().addTo(this.map);
   }
 
   /** 陸地使用簡化海岸線（1:110m），鏡頭飛行時每一格即時重繪，畫面不會出現空白 */
@@ -304,14 +330,14 @@ export class TravelMap {
     this.map.fitBounds(
       mobile
         ? [
-            [-5, -130],
-            [60, 125],
+            [0, -80],
+            [56, 126],
           ]
         : [
             [5, -226],
             [60, 146],
           ],
-      { animate, duration: 1, paddingTopLeft: [20, 30], paddingBottomRight: mobile ? [10, 110] : [20, 300] }
+      { animate, duration: 1, paddingTopLeft: mobile ? [4, 20] : [20, 30], paddingBottomRight: mobile ? [4, 110] : [20, 300] }
     );
   }
 

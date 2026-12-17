@@ -291,3 +291,15 @@ body.is-playing .legend { display: none; }
 /* 面板關閉時不顯示陰影，避免畫面右緣出現暗條 */
 .panel:not(.is-open) { box-shadow: none; visibility: hidden; transition: transform var(--t-panel) var(--ease), visibility 0s linear var(--t-panel); }
 .panel.is-open { visibility: visible; transition: transform var(--t-panel) var(--ease); }
+
+/* 主畫面按鈕 */
+.home-control .home-control__btn {
+  width: auto !important; height: auto !important; line-height: 1 !important;
+  display: flex; align-items: center; gap: 4px; padding: 6px 8px;
+  font-family: var(--f-sans); font-size: 12px; color: var(--c-ink); text-decoration: none;
+}
+.home-control .home-control__btn:hover { background: var(--c-accent); color: #fff; }
+@media (max-width: 720px) {
+  .home-control .home-control__btn { padding: 8px 9px; font-size: 13px; }
+  .leaflet-touch .leaflet-bar a { width: 34px; height: 34px; line-height: 34px; }
+}
