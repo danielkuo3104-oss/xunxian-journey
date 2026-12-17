@@ -501,3 +501,7 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
 .q-cities button:hover { border-color: var(--c-accent); }
 .q-cities strong { font-family: var(--f-serif); font-size: 0.95rem; }
 .q-cities span { font-size: 0.68rem; color: var(--c-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 歐洲小站的字卡：字小一點、動畫短一點，快速帶過 */
+.map-caption__place.is-minor .pl-name { font-size: 1.5rem; }
+.map-caption__place.is-minor.is-fresh { animation-duration: 260ms; }
+@media (max-width: 720px) { .map-caption__place.is-minor .pl-name { font-size: 1.15rem; } }

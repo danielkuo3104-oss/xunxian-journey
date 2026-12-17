@@ -270,8 +270,11 @@ export class TravelMap {
 
   /** 依距離決定每段動畫時間：長途航程慢、歐洲短程快 */
   segDuration(seg) {
-    const per = seg.stop.phase === "europe" ? 55 : 42;
-    const min = seg.stop.phase === "europe" ? 420 : 650;
+    const eu = seg.stop.phase === "europe";
+    // 歐洲小站（沒有完整介紹的，例如英國各地、德國沿萊茵河）快速帶過
+    const minor = eu && !this.byId[seg.stop.place].has_panel;
+    const per = minor ? 38 : eu ? 55 : 42;
+    const min = minor ? 280 : eu ? 420 : 650;
     return Math.max(min, Math.min(4200, seg.len * per)) / this.speed;
   }
 
@@ -543,8 +546,8 @@ export class TravelMap {
       if (!(await this.animateSegment(seg, line, dot, run))) return;
       const p = this.byId[st.place];
       this.light(p.id, true);
-      this.onStatus({ state: "playing", place: p, index: seg.index, date: st.date_label || (st.date ? formatDate(st.date) : p.date_label), caption: p.has_panel || p.label_world || st.phase !== "europe" });
-      const hold = p.has_panel ? 700 : st.phase === "europe" ? 220 : 380;
+      this.onStatus({ state: "playing", place: p, index: seg.index, date: st.date_label || (st.date ? formatDate(st.date) : p.date_label), caption: true, minor: !p.has_panel });
+      const hold = p.has_panel ? 700 : st.phase === "europe" ? 120 : 380;
       if (!(await this.wait(hold, run))) return;
     }
     this.routeLayer.removeLayer(dot);

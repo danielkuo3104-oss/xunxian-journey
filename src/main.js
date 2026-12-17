@@ -80,6 +80,7 @@ async function init() {
             cap.name.textContent = s.place.name_zh;
             cap.date.textContent = s.date || "";
             cap.note.textContent = "";
+            cap.place.classList.toggle("is-minor", !!s.minor);
             cap.place.classList.remove("is-fresh");
             void cap.place.offsetWidth;
             cap.place.classList.add("is-fresh");
