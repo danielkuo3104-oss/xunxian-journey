@@ -484,3 +484,12 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
   .game.quiz { align-items: flex-end; }
 }
 .p-excerpt-note { font-size: 0.76rem; color: var(--c-muted); margin: -2px 0 var(--space-2) !important; }
+.g-levels { list-style: none; padding: 0; margin: 0 0 var(--space-2); display: grid; gap: 4px; }
+.g-levels li { font-size: 0.86rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.g-levels small { flex-basis: 100%; padding-left: 3.6em; color: var(--c-muted); font-size: 0.74rem; }
+.g-stars { color: var(--c-accent); letter-spacing: 1px; font-size: 0.8em; display: inline-block; min-width: 3.2em; }
+.g-level { margin: 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; }
+.g-level .g-stars { min-width: 0; margin-right: 6px; }
+.g-level--3 { color: var(--c-accent-dark); }
+.g-breakdown { margin: 0; font-size: 0.8rem; color: var(--c-muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.g-review .g-stars { min-width: 0; font-size: 0.7em; }

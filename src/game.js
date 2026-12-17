@@ -54,16 +54,31 @@ export class NameGame {
     this.body.innerHTML = `${this.header()}
       <p class="g-intro">${esc(this.d.intro)}</p>
       <p class="g-sample">${sample.map((x) => `<span>${esc(x.old)}</span>`).join("")}</p>
-      <button class="btn btn--solid q-start" type="button">開始（${Math.min(this.d.rounds || 8, this.d.items.length)} 題）</button>`;
+      <ul class="g-levels">${this.levels().map((l) => `<li><span class="g-stars">${"★".repeat(l.level)}</span><strong>${esc(l.name)}</strong>${l.count} 題・每題 ${l.points} 分<small>${esc(l.note || "")}</small></li>`).join("")}</ul>
+      <button class="btn btn--solid q-start" type="button">開始（共 ${this.levels().reduce((a, l) => a + l.count, 0)} 題，由簡入深）</button>`;
     this.body.querySelector(".q-start").addEventListener("click", () => this.start());
     this.body.querySelector(".q-start").focus();
   }
 
+  /** 難度設定（names.json 的 levels）；沒設定時全部當成 1 分題 */
+  levels() {
+    return this.d.levels || [{ level: 1, name: "題目", points: 1, count: 8 }];
+  }
+
+  level(item) {
+    return this.levels().find((l) => l.level === (item.level || 1)) || this.levels()[0];
+  }
+
+  /** 每個難度抽指定題數，依難度由簡入深排列 */
   start() {
-    const n = Math.min(this.d.rounds || 8, this.d.items.length);
-    this.deck = shuffle(this.d.items).slice(0, n);
+    this.deck = [];
+    for (const l of [...this.levels()].sort((a, b) => a.level - b.level)) {
+      this.deck.push(...shuffle(this.d.items.filter((x) => (x.level || 1) === l.level)).slice(0, l.count));
+    }
+    this.max = this.deck.reduce((a, x) => a + this.level(x).points, 0);
     this.step = 0;
     this.right = 0;
+    this.points = 0;
     this.log = [];
     this.ask();
   }
@@ -87,7 +102,8 @@ export class NameGame {
     const opts = this.options(item);
     this.body.innerHTML = `${this.header()}
       <div class="q-progress">${this.deck.map((_, i) => `<i class="${i < this.step ? (this.log[i] ? "on" : "miss") : ""}"></i>`).join("")}</div>
-      <p class="q-count">第 ${this.step + 1} 題／共 ${n} 題　答對 ${this.right} 題</p>
+      <p class="q-count">第 ${this.step + 1} 題／共 ${n} 題　目前 ${this.points} 分</p>
+      <p class="g-level g-level--${this.level(item).level}"><span class="g-stars">${"★".repeat(this.level(item).level)}</span>${esc(this.level(item).name)}・${this.level(item).points} 分</p>
       <p class="g-prompt">林獻堂寫的</p>
       <p class="g-old">${esc(item.old)}</p>
       <p class="g-prompt">今天叫做？</p>
@@ -105,7 +121,11 @@ export class NameGame {
   answer(item, btn) {
     const ok = btn.dataset.v === item.modern;
     this.log[this.step] = ok;
-    if (ok) this.right++;
+    const pts = this.level(item).points;
+    if (ok) {
+      this.right++;
+      this.points += pts;
+    }
     this.body.querySelectorAll(".g-option").forEach((b) => {
       b.disabled = true;
       if (b.dataset.v === item.modern) b.classList.add("is-right");
@@ -114,7 +134,7 @@ export class NameGame {
     this.body.querySelector(".g-hint")?.remove();
     const last = this.step + 1 >= this.deck.length;
     this.body.querySelector(".g-feedback").innerHTML = `
-      <p class="g-verdict ${ok ? "is-ok" : "is-no"}">${ok ? "答對了！" : "差一點！"}</p>
+      <p class="g-verdict ${ok ? "is-ok" : "is-no"}">${ok ? `答對了！＋${pts} 分` : "差一點！"}</p>
       <p class="g-fact">「${esc(item.old)}」就是今天的<strong>${esc(item.modern)}</strong>（${esc(item.en)}，${esc(item.country)}）。</p>
       <p class="g-src">出處：${esc(item.source)}</p>
       <button class="btn btn--solid g-next" type="button">${last ? "看成績" : "下一題 →"}</button>`;
@@ -131,13 +151,22 @@ export class NameGame {
 
   renderResult() {
     const n = this.deck.length;
-    const rank = (this.d.ranks || []).find((r) => this.right >= r.min * (n / (this.d.rounds || n))) || { title: "", note: "" };
+    const pct = this.max ? Math.round((this.points / this.max) * 100) : 0;
+    const rank = (this.d.ranks || []).find((r) => pct >= r.min) || { title: "", note: "" };
+    const byLevel = this.levels()
+      .map((l) => {
+        const idx = this.deck.map((x, i) => [x, i]).filter(([x]) => (x.level || 1) === l.level);
+        const got = idx.filter(([, i]) => this.log[i]).length;
+        return idx.length ? `<span>${esc(l.name)} ${got}/${idx.length}</span>` : "";
+      })
+      .join("");
     this.body.innerHTML = `${this.header()}
-      <p class="g-score"><strong>${this.right}</strong> / ${n}</p>
+      <p class="g-score"><strong>${this.points}</strong> / ${this.max} 分</p>
+      <p class="g-breakdown">答對 ${this.right}/${n} 題　${byLevel}</p>
       ${rank.title ? `<p class="g-rank">你是<strong>${esc(rank.title)}</strong>。${esc(rank.note)}</p>` : ""}
       <ol class="g-review">${this.deck
         .map(
-          (x, i) => `<li class="${this.log[i] ? "is-ok" : "is-no"}"><button type="button" data-place="${esc(x.place)}"><span class="g-review__old">${esc(x.old)}</span><span class="g-review__arrow">→</span><span>${esc(x.modern)}</span><em>${this.log[i] ? "○" : "×"}</em></button></li>`
+          (x, i) => `<li class="${this.log[i] ? "is-ok" : "is-no"}"><button type="button" data-place="${esc(x.place)}"><span class="g-stars">${"★".repeat(x.level || 1)}</span><span class="g-review__old">${esc(x.old)}</span><span class="g-review__arrow">→</span><span>${esc(x.modern)}</span><em>${this.log[i] ? "○" : "×"}</em></button></li>`
         )
         .join("")}</ol>
       <p class="g-src">點地名可以看林獻堂在那裡的紀錄。</p>
