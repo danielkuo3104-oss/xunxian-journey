@@ -493,3 +493,11 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
 .g-level--3 { color: var(--c-accent-dark); }
 .g-breakdown { margin: 0; font-size: 0.8rem; color: var(--c-muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .g-review .g-stars { min-width: 0; font-size: 0.7em; }
+.q-cities { margin: 0 0 var(--space-2); }
+.q-cities > p { margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; }
+.q-cities small { font-weight: 400; color: var(--c-muted); margin-left: 8px; letter-spacing: 0; }
+.q-cities ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 4px; }
+.q-cities button { width: 100%; text-align: left; border: 1px solid var(--c-line); background: var(--c-surface); padding: 4px 8px; cursor: pointer; font: inherit; display: flex; flex-direction: column; line-height: 1.35; }
+.q-cities button:hover { border-color: var(--c-accent); }
+.q-cities strong { font-family: var(--f-serif); font-size: 0.95rem; }
+.q-cities span { font-size: 0.68rem; color: var(--c-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

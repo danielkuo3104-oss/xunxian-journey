@@ -58,11 +58,29 @@ export class Quiz {
     return `<div class="q-progress" aria-label="第 ${step + 1} 題，共 ${n} 題">${this.questions.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>`;
   }
 
+  /** 可能測出的城市（有出現在任何選項分數裡的），依地點資料的順序排列 */
+  cities() {
+    const ids = new Set();
+    for (const q of this.questions) for (const o of q.options) for (const id of Object.keys(o.scores || {})) if (this.byId[id]) ids.add(id);
+    return Object.keys(this.byId).filter((id) => ids.has(id)).map((id) => this.byId[id]);
+  }
+
   renderIntro() {
     this.picks = [];
+    const cities = this.cities();
     this.body.innerHTML = `${this.header()}
       <p class="q-sub">${esc(this.q.intro)}</p>
+      <div class="q-cities">
+        <p>收錄的 ${cities.length} 座城市<small>點城市可先看林獻堂在那裡的紀錄</small></p>
+        <ul>${cities.map((p) => `<li><button type="button" data-id="${esc(p.id)}"><strong>${esc(p.name_zh)}</strong><span>${esc(p.country)}</span></button></li>`).join("")}</ul>
+      </div>
       <button class="btn btn--solid q-start" type="button">開始</button>`;
+    this.body.querySelectorAll(".q-cities button").forEach((b) =>
+      b.addEventListener("click", () => {
+        this.close();
+        this.onGoPlace(this.byId[b.dataset.id]);
+      })
+    );
     this.body.querySelector(".q-start").addEventListener("click", () => this.ask(0));
     this.body.querySelector(".q-start").focus();
   }
