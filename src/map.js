@@ -81,6 +81,7 @@ export class TravelMap {
     this.playing = false;
     this.paused = false;
     this.runId = 0;
+    this.insetLeft = 0; // 左側時間軸打開時的寬度，鏡頭會避開
     // 網址加 ?speed=1.5 可加快播放（課堂時間緊時使用）
     this.speed = Math.min(4, Math.max(0.25, Number(new URLSearchParams(location.search).get("speed")) || 1));
     readColors();
@@ -158,7 +159,7 @@ export class TravelMap {
       .setLatLng([hintZone.b.getNorth(), hintZone.b.getCenter().lng])
       .setContent(hintZone.hint || `游標停留，放大${hintZone.name}`);
     const show = () => {
-      if (this.playing || this.hoverZone || !far(hintZone) || document.querySelector(".panel.is-open")) return;
+      if (this.playing || this.hoverZone || !far(hintZone) || document.querySelector(".panel.is-open, .quiz:not([hidden]), .timeline.is-open")) return;
       tip.addTo(this.map);
       const node = tip.getElement();
       node?.classList.remove("is-out");
@@ -407,14 +408,14 @@ export class TravelMap {
             [5, -226],
             [60, 146],
           ],
-      { animate, duration: 1, paddingTopLeft: mobile ? [4, 20] : [20, 30], paddingBottomRight: mobile ? [4, 110] : [20, 300] }
+      { animate, duration: 1, paddingTopLeft: mobile ? [4, 20] : [20 + this.insetLeft, 30], paddingBottomRight: mobile ? [4, 110] : [20, this.insetLeft ? 60 : 300] }
     );
   }
 
   /** 播放時鏡頭留白：上方留給字卡，左下留給縮小後的播放列 */
   framePadding() {
     const mobile = window.matchMedia("(max-width: 720px)").matches;
-    return mobile ? { paddingTopLeft: [20, 120], paddingBottomRight: [20, 90] } : { paddingTopLeft: [60, 150], paddingBottomRight: [60, 90] };
+    return mobile ? { paddingTopLeft: [20, 120], paddingBottomRight: [20, 90] } : { paddingTopLeft: [60 + this.insetLeft, 150], paddingBottomRight: [60, 90] };
   }
 
   /** 飛到地點，並避開地點面板（桌機在右、手機在下） */
@@ -423,7 +424,18 @@ export class TravelMap {
     const ll = L.latLng(this.pos[id]);
     const mobile = window.matchMedia("(max-width: 720px)").matches;
     const size = this.map.getSize();
-    const shift = mobile ? L.point(0, size.y * 0.36) : L.point(Math.min(460, size.x) / 2, 0);
+    const shift = mobile ? L.point(0, size.y * 0.36) : L.point((Math.min(460, size.x) - this.insetLeft) / 2, 0);
+    const center = this.map.unproject(this.map.project(ll, zoom).add(shift), zoom);
+    if (reducedMotion()) this.map.setView(center, zoom);
+    else this.map.flyTo(center, zoom, { duration: 1.1 });
+  }
+
+  /** 飛到地點，並讓它落在畫面中的指定位置（rx, ry 為 0–1 的比例，例如遊戲視窗在左時放右半邊） */
+  flyToPlaceAt(id, zoom, rx = 0.5, ry = 0.5) {
+    this.releaseHoverZone?.();
+    const ll = L.latLng(this.pos[id]);
+    const size = this.map.getSize();
+    const shift = L.point(size.x * (0.5 - rx), size.y * (0.5 - ry));
     const center = this.map.unproject(this.map.project(ll, zoom).add(shift), zoom);
     if (reducedMotion()) this.map.setView(center, zoom);
     else this.map.flyTo(center, zoom, { duration: 1.1 });
@@ -472,7 +484,13 @@ export class TravelMap {
     return run === this.runId;
   }
 
-  async play() {
+  /** 時間軸滑鼠移到某站時，讓地圖上的點閃一下 */
+  ping(id) {
+    this.light(id, true);
+  }
+
+  /** 播放旅程；from 為起始站的索引（時間軸「從這一站播放」），之前的路線直接畫好 */
+  async play(from = 0) {
     const run = ++this.runId;
     this.playing = true;
     this.paused = false;
@@ -488,14 +506,24 @@ export class TravelMap {
       return;
     }
 
-    const first = this.route.stops[0];
+    from = Math.max(0, Math.min(from, this.route.stops.length - 2));
+    for (const seg of this.segments.slice(0, from)) L.polyline(seg.pts, this.lineStyle(seg.stop.verified)).addTo(this.routeLayer);
+    for (let k = 0; k < from; k++) this.light(this.route.stops[k].place);
+    const first = this.route.stops[from];
     const p0 = this.byId[first.place];
     this.light(first.place, true);
-    this.onStatus({ state: "playing", place: p0, date: p0.date_label, caption: true });
+    this.onStatus({ state: "playing", place: p0, index: from, date: first.date_label || (first.date && from ? formatDate(first.date) : p0.date_label), caption: true });
     let phase = null;
-    const dot = L.marker(this.stopPos[0], { icon: L.divIcon({ className: "", html: '<div class="travel-dot"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, zIndexOffset: 1000 }).addTo(this.routeLayer);
+    if (from) {
+      const b = this.route.phases[first.phase];
+      this.map.flyToBounds(b ? b.bounds : L.latLng(this.stopPos[from]).toBounds(2e6), { duration: 1.2 / this.speed, easeLinearity: 0.2, ...this.framePadding() });
+      if (b) this.onStatus({ state: "playing", phase: b });
+      phase = first.phase;
+      if (!(await this.wait(1300, run))) return;
+    }
+    const dot = L.marker(this.stopPos[from], { icon: L.divIcon({ className: "", html: '<div class="travel-dot"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, zIndexOffset: 1000 }).addTo(this.routeLayer);
 
-    for (const seg of this.segments) {
+    for (const seg of this.segments.slice(from)) {
       const st = seg.stop;
       if (st.phase !== phase) {
         phase = st.phase;
@@ -515,7 +543,7 @@ export class TravelMap {
       if (!(await this.animateSegment(seg, line, dot, run))) return;
       const p = this.byId[st.place];
       this.light(p.id, true);
-      this.onStatus({ state: "playing", place: p, date: st.date ? formatDate(st.date) : p.date_label, caption: p.has_panel || p.label_world || st.phase !== "europe" });
+      this.onStatus({ state: "playing", place: p, index: seg.index, date: st.date_label || (st.date ? formatDate(st.date) : p.date_label), caption: p.has_panel || p.label_world || st.phase !== "europe" });
       const hold = p.has_panel ? 700 : st.phase === "europe" ? 220 : 380;
       if (!(await this.wait(hold, run))) return;
     }

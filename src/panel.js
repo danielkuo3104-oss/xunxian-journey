@@ -1,9 +1,9 @@
 import { esc, STATUS_LABEL } from "./util.js";
 
 const QUOTE_BADGE = {
-  unverified: '<span class="badge badge--unverified">引文待對原文</span>',
+  unverified: '<span class="badge badge--unverified">摘錄待對報紙原件</span>',
   db: '<span class="badge badge--partial">已對資料庫全文・出處待補</span>',
-  checked: '<span class="badge badge--confirmed">已對原文</span>',
+  checked: '<span class="badge badge--confirmed">摘錄已對報紙原件</span>',
 };
 
 function badge(status) {
@@ -29,7 +29,7 @@ function figure(img, { paper = false } = {}) {
 
 function quoteBlock(q) {
   return `<div class="quote">
-    <span class="tag">${esc(q.label || "原文")}</span>${QUOTE_BADGE[q.status] || ""}
+    <span class="tag">${esc(q.label || "原文摘錄")}</span>${QUOTE_BADGE[q.status] || ""}
     <blockquote>${esc(q.text)}</blockquote>
     ${q.plain ? `<p class="plain"><span class="tag tag--plain">白話</span>${esc(q.plain)}</p>` : ""}
     <cite>出處：${esc(q.source)}</cite>
@@ -63,7 +63,7 @@ export function renderPanel(p, { banner = "" } = {}) {
       <p>${esc(p.summary)}</p>
     </section>
 
-    ${(p.quotes || []).length ? `<section class="p-section"><h3>林獻堂的文字</h3>${p.quotes.map(quoteBlock).join("")}</section>` : ""}
+    ${(p.quotes || []).length ? `<section class="p-section"><h3>林獻堂的文字</h3><p class="p-excerpt-note">以下為〈環球遊記〉原文的摘錄，不是全文；「……」表示中間有省略。</p>${p.quotes.map(quoteBlock).join("")}</section>` : ""}
 
     ${p.context ? `<section class="p-section"><p><span class="tag tag--context">背景</span>${esc(p.context)}</p></section>` : ""}
     ${p.analysis ? `<section class="p-section"><p><span class="tag tag--analysis">分析</span>${esc(p.analysis)}</p></section>` : ""}

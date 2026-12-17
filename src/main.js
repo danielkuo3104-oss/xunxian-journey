@@ -3,13 +3,15 @@ import "./styles/main.css";
 import { TravelMap } from "./map.js";
 import { Panel } from "./panel.js";
 import { Quiz } from "./quiz.js";
+import { Timeline } from "./timeline.js";
+import { NameGame } from "./game.js";
 import { runOpening } from "./opening.js";
 import { toast, isMobile } from "./util.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
 
 async function init() {
-  const [site, places, route, quiz, land] = await Promise.all([load("site"), load("places"), load("route"), load("quiz"), load("land")]);
+  const [site, places, route, quiz, land, names] = await Promise.all([load("site"), load("places"), load("route"), load("quiz"), load("land"), load("names")]);
   const byId = Object.fromEntries(places.map((p) => [p.id, p]));
 
   // 文字內容由 site.json 提供
@@ -36,12 +38,14 @@ async function init() {
   };
 
   let map;
+  let timeline;
   const panel = new Panel(document.getElementById("panel"), {
     onClose: () => map.setActive(null),
   });
 
   const openPlace = (p, opts) => {
     caption.classList.remove("is-on");
+    if (isMobile() && timeline?.isOpen) timeline.close();
     map.setActive(p.id);
     panel.open(p, opts);
   };
@@ -69,6 +73,7 @@ async function init() {
           status.textContent = s.phase.label;
         }
         if (s.note) cap.note.textContent = s.note;
+        if (s.index !== undefined) timeline?.setCurrent(s.index);
         if (s.place) {
           status.textContent = `${s.place.name_zh}　${s.date || ""}`;
           if (s.caption) {
@@ -89,6 +94,31 @@ async function init() {
       }
     },
   });
+
+  // 旅程時間軸
+  const btnTimeline = document.getElementById("btn-timeline");
+  timeline = new Timeline(document.getElementById("timeline"), {
+    route,
+    byId,
+    onPick: (p, item) => {
+      map.finish();
+      map.flyToPlace(p.id);
+      const n = item.visits > 1 ? `第 ${item.visit} 次來到${p.name_zh}` : `第 ${item.i + 1} 站`;
+      setTimeout(() => openPlace(p, { banner: `旅程時間軸・${n}・${item.label}` }), 500);
+    },
+    onPlayFrom: (i) => {
+      panel.close();
+      map.play(i);
+    },
+    onHover: (id) => map.ping(id),
+    onToggle: (open) => {
+      btnTimeline.setAttribute("aria-expanded", String(open));
+      btnTimeline.classList.toggle("is-on", open);
+      map.insetLeft = open && !isMobile() ? document.getElementById("timeline").offsetWidth : 0;
+      if (open && isMobile()) panel.close();
+    },
+  });
+  btnTimeline.addEventListener("click", () => timeline.toggle());
 
   btnPlay.addEventListener("click", () => {
     if (map.playing && !map.paused) map.pause();
@@ -125,6 +155,28 @@ async function init() {
       setTimeout(() => openPlace(p), 600);
     },
   });
+  // 地名時光機
+  const game = new NameGame(document.getElementById("game"), {
+    data: names,
+    byId,
+    onShowPlace: (p) => {
+      map.finish();
+      panel.close();
+      map.setActive(p.id);
+      // 桌機：遊戲視窗在左，地點放右側；手機：視窗在下，地點放上方
+      if (isMobile()) map.flyToPlaceAt(p.id, 4, 0.5, 0.18);
+      else map.flyToPlaceAt(p.id, 4, 0.78, 0.5);
+    },
+    onGoPlace: (p) => {
+      map.flyToPlace(p.id);
+      setTimeout(() => openPlace(p), 600);
+    },
+  });
+  document.getElementById("btn-game").addEventListener("click", () => {
+    map.finish();
+    game.open();
+  });
+
   document.getElementById("btn-quiz").addEventListener("click", () => {
     map.finish();
     q.open();

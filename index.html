@@ -26,6 +26,7 @@
       <nav class="actions">
         <button id="btn-depart" class="btn btn--solid" type="button">獻在出發<small>隨機抽一座城市</small></button>
         <button id="btn-quiz" class="btn btn--outline" type="button">獻在去哪<small>你的世界座標</small></button>
+        <button id="btn-game" class="btn btn--outline btn--game" type="button">地名時光機<small>猜猜百年前的地名</small></button>
       </nav>
     </header>
 
@@ -41,6 +42,7 @@
         <div class="player">
           <button id="btn-play" class="btn btn--small" type="button">▶ 播放旅程</button>
           <button id="btn-replay" class="btn btn--small btn--ghost" type="button">↺ 重新播放</button>
+          <button id="btn-timeline" class="btn btn--small btn--ghost" type="button" aria-controls="timeline" aria-expanded="false">☰ 時間軸</button>
           <span id="player-status" class="player__status" aria-live="polite"></span>
         </div>
         <ul class="legend">
@@ -51,6 +53,11 @@
         </ul>
         <p class="intro-card__notice" data-text="route_notice"></p>
       </section>
+
+      <aside id="timeline" class="timeline" aria-hidden="true" aria-label="旅程時間軸">
+        <button class="timeline__close" type="button" aria-label="關閉時間軸">×</button>
+        <div class="timeline__body"></div>
+      </aside>
 
       <aside id="panel" class="panel" aria-hidden="true" aria-label="地點資訊">
         <button class="panel__close" type="button" aria-label="關閉">×</button>
@@ -66,6 +73,13 @@
     </main>
 
     <div id="quiz" class="quiz" hidden role="dialog" aria-modal="true" aria-label="獻在去哪">
+      <div class="quiz__card">
+        <button class="quiz__close" type="button" aria-label="關閉">×</button>
+        <div class="quiz__body"></div>
+      </div>
+    </div>
+
+    <div id="game" class="quiz game" hidden role="dialog" aria-modal="true" aria-label="地名時光機">
       <div class="quiz__card">
         <button class="quiz__close" type="button" aria-label="關閉">×</button>
         <div class="quiz__body"></div>

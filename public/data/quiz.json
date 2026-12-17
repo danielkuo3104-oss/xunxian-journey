@@ -1,53 +1,213 @@
 {
   "title": "獻在去哪",
   "subtitle": "你的世界座標",
-  "intro": "回答三個問題，找出百年前林獻堂走過、與你的旅行想像共鳴的城市。",
   "result_title": "與你共鳴的城市",
+  "intro": "回答五個問題，找出百年前林獻堂走過、與你最有共鳴的城市。",
+  "_說明": "每個選項的 scores 會替地點加分，總分最高的就是結果；同分時抽籤。profiles 是每個結果城市的共鳴理由，只寫遊記或研究中有依據的事。trait 只出現在最後一題。",
+  "share_url": "https://xunxian-journey.vercel.app",
   "questions": [
     {
       "id": "q1",
       "text": "百年前的船票在你手上，你最想先看什麼？",
       "options": [
-        { "text": "古老的文明與歷史", "next": "q2_history" },
-        { "text": "壯闊的山水與自然奇景", "next": "q2_nature" },
-        { "text": "熱鬧的現代都市", "next": "q2_city" }
+        {
+          "text": "古老的文明與遺跡",
+          "scores": {
+            "cairo": 3,
+            "naples": 3,
+            "rome": 2
+          }
+        },
+        {
+          "text": "壯闊的山水與自然奇景",
+          "scores": {
+            "bern": 3,
+            "grandcanyon": 3,
+            "naples": 1,
+            "sansebastian": 1
+          }
+        },
+        {
+          "text": "熱鬧的現代大都市",
+          "scores": {
+            "london": 3,
+            "paris": 2,
+            "sanfrancisco": 2
+          }
+        },
+        {
+          "text": "港口、海風與來來往往的船",
+          "scores": {
+            "singapore": 2,
+            "sanfrancisco": 2,
+            "sansebastian": 1,
+            "yokohama": 1,
+            "keelung": 1
+          }
+        }
       ]
     },
     {
-      "id": "q2_history",
-      "text": "走進歷史，你想站在哪裡？",
+      "id": "q2",
+      "text": "到了一座陌生城市，你第一件事會做什麼？",
       "options": [
-        { "text": "站在千年遺跡前", "candidates": ["cairo", "rome", "naples"], "reason": "你被千年文明吸引" },
-        { "text": "走進博物館和議會", "candidates": ["london", "paris"], "reason": "你想在博物館與議會裡認識一個國家" }
-      ]
-    },
-    {
-      "id": "q2_nature",
-      "text": "哪一種風景最讓你心動？",
-      "options": [
-        { "text": "在雪山呼吸冷冽的空氣", "candidates": ["bern"], "reason": "你嚮往清冽的高山" },
-        { "text": "看大地被切開的峽谷", "candidates": ["grandcanyon"], "reason": "你想親眼看見大地的奇觀" },
-        { "text": "看火山與海灣", "candidates": ["naples"], "reason": "你想站在火山腳下看海" }
-      ]
-    },
-    {
-      "id": "q2_city",
-      "text": "在大城市裡，你會怎麼度過一天？",
-      "options": [
-        { "text": "搭地下鐵、去議會聽辯論", "candidates": ["london"], "reason": "你喜歡看城市怎麼運作" },
-        { "text": "在街頭和劇院感受藝術", "candidates": ["paris"], "reason": "你想在街頭與劇院感受藝術" },
-        { "text": "在港口看船出發", "candidates": ["sanfrancisco"], "reason": "你喜歡港口與啟程的心情" }
+        {
+          "text": "直奔博物館",
+          "scores": {
+            "london": 2,
+            "cairo": 2,
+            "paris": 1,
+            "rome": 1
+          }
+        },
+        {
+          "text": "在街上走走，看當地人怎麼生活",
+          "scores": {
+            "xiamen": 3,
+            "rome": 2,
+            "singapore": 1,
+            "paris": 1
+          }
+        },
+        {
+          "text": "找一家餐廳好好吃一頓",
+          "scores": {
+            "sansebastian": 3,
+            "paris": 1
+          }
+        },
+        {
+          "text": "爬到高處看全景",
+          "scores": {
+            "bern": 2,
+            "grandcanyon": 2,
+            "naples": 2
+          }
+        }
       ]
     },
     {
       "id": "q3",
-      "text": "旅行結束的那一天，你會？",
+      "text": "旅途中看到不公平的事，你會？",
       "options": [
-        { "text": "捨不得離開，一直回頭看", "trait": "惜別的旅人", "trait_note": "就像林獻堂在舊金山「遙望岸上樓臺，至於不見而後已」。" },
-        { "text": "已經在想下一站", "trait": "不停移動的旅人", "trait_note": "就像林獻堂一年走過亞、非、歐、美四大洲。" },
-        { "text": "把見聞寫下來寄回家", "trait": "書寫的旅人", "trait_note": "就像林獻堂把見聞寫成〈環球遊記〉，在報上連載 152 回。" }
+        {
+          "text": "當場說出來",
+          "scores": {
+            "singapore": 3,
+            "london": 1
+          }
+        },
+        {
+          "text": "記下來，回家告訴大家",
+          "scores": {
+            "xiamen": 3,
+            "yokohama": 1
+          }
+        },
+        {
+          "text": "想想家鄉可以從這裡學到什麼",
+          "scores": {
+            "london": 2,
+            "bern": 1,
+            "cairo": 1
+          }
+        },
+        {
+          "text": "先顧好身邊同行的人",
+          "scores": {
+            "keelung": 2,
+            "singapore": 1,
+            "sansebastian": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "你理想的旅行節奏是？",
+      "options": [
+        {
+          "text": "在一座城市住久一點，慢慢認識它",
+          "scores": {
+            "paris": 3,
+            "london": 2
+          }
+        },
+        {
+          "text": "一路移動，每天都有新風景",
+          "scores": {
+            "grandcanyon": 2,
+            "rome": 2,
+            "cairo": 1,
+            "xiamen": 1
+          }
+        },
+        {
+          "text": "累了就去海邊躺著看潮水",
+          "scores": {
+            "sansebastian": 3,
+            "naples": 1
+          }
+        },
+        {
+          "text": "出發前準備很久，想清楚才上路",
+          "scores": {
+            "keelung": 3,
+            "yokohama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "旅行結束的那一天，你會？",
+      "trait": true,
+      "options": [
+        {
+          "text": "捨不得離開，一直回頭看",
+          "scores": {
+            "sanfrancisco": 3,
+            "paris": 2
+          },
+          "trait": "惜別的旅人",
+          "trait_note": "就像林獻堂在舊金山「遙望岸上樓臺，至於不見而後已」。"
+        },
+        {
+          "text": "已經在想下一站",
+          "scores": {
+            "cairo": 1,
+            "rome": 1,
+            "grandcanyon": 1,
+            "bern": 1
+          },
+          "trait": "不停移動的旅人",
+          "trait_note": "就像林獻堂一年走過亞、非、歐、美四大洲。"
+        },
+        {
+          "text": "把見聞寫下來寄回家",
+          "scores": {
+            "yokohama": 3,
+            "xiamen": 1
+          },
+          "trait": "書寫的旅人",
+          "trait_note": "就像林獻堂把見聞寫成〈環球遊記〉，在報上連載 152 回。"
+        }
       ]
     }
   ],
-  "flow": ["q1", "q2", "q3"]
+  "profiles": {
+    "keelung": "你相信想清楚再出發。林獻堂為了這趟旅行猶豫了好幾個月，最後還是在基隆登船",
+    "xiamen": "你會注意到旅途中被忽略的小人物。林獻堂在廈門只上岸走了一圈，卻記下一位拿不到補償的老婦人",
+    "singapore": "你看到不公平的事會直說。林獻堂在新加坡看到中國人被擋著不能上岸，直呼「豈有此理」",
+    "cairo": "你著迷於千年文明，也佩服改變世界的工程。林獻堂在開羅看了金字塔與黃金棺，又沿著蘇伊士運河感嘆它縮短了歐亞交通",
+    "paris": "你喜歡在一座城市住下來，越待越有味道。巴黎是林獻堂住最久、最捨不得離開的城市",
+    "london": "你想知道一個國家是怎麼運作的。林獻堂在倫敦兩度到議院旁聽、兩度參觀大英博物館，還注意到英國人幾乎人人讀報",
+    "rome": "你喜歡比較不同地方的生活習慣。林獻堂在羅馬過元旦，發現當地人過年和東方很不一樣",
+    "naples": "你想站在火山與古城遺跡前。林獻堂在拿坡里走訪龐貝古城，詳細記下維蘇威火山",
+    "bern": "你嚮往清冽的高山空氣。林獻堂在瑞士寫下阿爾卑斯山的冰天雪地其實「極容易忍耐」",
+    "sansebastian": "你懂得慢下來，享受海邊和美食。林獻堂在聖塞巴斯提安住在海邊旅館，躺著看潮起潮落，還吃了新鮮龍蝦",
+    "grandcanyon": "你想親眼看見大地的奇觀。林獻堂在大峽谷只用一句話形容：「真為世界奇觀」",
+    "sanfrancisco": "你重感情，道別時總會一直回頭。林獻堂從舊金山離開時，一直望著岸上的樓臺直到看不見",
+    "yokohama": "你喜歡把一段旅程好好收尾。連載四年多的〈環球遊記〉，在林獻堂抵達橫濱時畫下句點"
+  }
 }

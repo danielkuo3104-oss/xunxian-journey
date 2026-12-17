@@ -1,0 +1,231 @@
+{
+  "title": "地名時光機",
+  "subtitle": "林獻堂寫的是哪裡？",
+  "intro": "一百年前沒有統一的譯名，林獻堂在〈環球遊記〉裡用自己的寫法記下世界各地。看看你能認出幾個？",
+  "rounds": 8,
+  "_說明": "old 是遊記裡的寫法，modern 是今天臺灣常用的名稱。source 標出處；寫「待逐字核對」的還沒對過報紙原件。",
+  "items": [
+    {
+      "place": "singapore",
+      "old": "新嘉坡",
+      "modern": "新加坡",
+      "en": "Singapore",
+      "country": "英屬海峽殖民地",
+      "source": "《臺灣民報》第 173 號〈環球一週遊記（三）〉"
+    },
+    {
+      "place": "penang",
+      "old": "彼南",
+      "modern": "檳城（檳榔嶼）",
+      "en": "Penang",
+      "country": "英屬海峽殖民地",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "colombo",
+      "old": "古倫母",
+      "modern": "可倫坡",
+      "en": "Colombo, Ceylon",
+      "country": "英屬錫蘭",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "portsaid",
+      "old": "波西士",
+      "modern": "賽德港",
+      "en": "Port Said",
+      "country": "埃及",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "marseille",
+      "old": "馬爾塞",
+      "modern": "馬賽",
+      "en": "Marseille",
+      "country": "法國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "heidelberg",
+      "old": "海得爾堡",
+      "modern": "海德堡",
+      "en": "Heidelberg",
+      "country": "德國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "mainz",
+      "old": "馬因斯",
+      "modern": "美因茲",
+      "en": "Mainz",
+      "country": "德國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "koblenz",
+      "old": "科不林士",
+      "modern": "科布倫茲",
+      "en": "Koblenz",
+      "country": "德國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "cologne",
+      "old": "哥隆",
+      "modern": "科隆",
+      "en": "Cologne",
+      "country": "德國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "ypres",
+      "old": "伊泊爾",
+      "modern": "伊珀爾",
+      "en": "Ypres",
+      "country": "比利時",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "nice",
+      "old": "泥斯",
+      "modern": "尼斯",
+      "en": "Nice",
+      "country": "法國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "bern",
+      "old": "百倫",
+      "modern": "伯恩",
+      "en": "Bern",
+      "country": "瑞士",
+      "source": "《臺灣新民報》〈環球遊記〉瑞士見聞錄"
+    },
+    {
+      "place": "florence",
+      "old": "佛羅棱薩",
+      "modern": "佛羅倫斯",
+      "en": "Florence",
+      "country": "義大利",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "milan",
+      "old": "美蘭",
+      "modern": "米蘭",
+      "en": "Milan",
+      "country": "義大利",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "madrid",
+      "old": "馬得里",
+      "modern": "馬德里",
+      "en": "Madrid",
+      "country": "西班牙",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "cherbourg",
+      "old": "塞堡",
+      "modern": "瑟堡",
+      "en": "Cherbourg",
+      "country": "法國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "sansebastian",
+      "old": "聖瑟罷士梯安",
+      "modern": "聖塞巴斯提安",
+      "en": "San Sebastián",
+      "country": "西班牙",
+      "source": "《臺灣新民報》第 345 號〈環球遊記（一一三）〉"
+    },
+    {
+      "place": "naples",
+      "old": "那波里",
+      "modern": "拿坡里",
+      "en": "Naples",
+      "country": "義大利",
+      "source": "《臺灣民報》第 292 號〈環球遊記（六五）〉"
+    },
+    {
+      "place": "philadelphia",
+      "old": "費府",
+      "modern": "費城",
+      "en": "Philadelphia",
+      "country": "美國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "niagara",
+      "old": "耐亞嘎拉瀑布",
+      "modern": "尼加拉瀑布",
+      "en": "Niagara Falls",
+      "country": "美國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "chicago",
+      "old": "芝加高",
+      "modern": "芝加哥",
+      "en": "Chicago",
+      "country": "美國",
+      "source": "《臺灣新民報》第 375 號〈環球遊記（一四三）〉"
+    },
+    {
+      "place": "losangeles",
+      "old": "羅府",
+      "modern": "洛杉磯",
+      "en": "Los Angeles",
+      "country": "美國",
+      "source": "《臺灣新民報》第 375 號〈環球遊記（一四三）〉標題「由芝加高至羅府之途次」"
+    },
+    {
+      "place": "yosemite",
+      "old": "約森密忒公園",
+      "modern": "優勝美地",
+      "en": "Yosemite",
+      "country": "美國",
+      "source": "〈環球遊記〉遊記用字（依連載整理，待逐字核對）"
+    },
+    {
+      "place": "sanfrancisco",
+      "old": "聖佛蘭西斯科",
+      "modern": "舊金山",
+      "en": "San Francisco",
+      "country": "美國",
+      "source": "〈環球遊記（一四七）〉聖佛蘭西斯科（上）"
+    },
+    {
+      "place": "naples",
+      "old": "潘沛依",
+      "modern": "龐貝古城",
+      "en": "Pompeii",
+      "country": "義大利",
+      "source": "《臺灣民報》第 293 號〈環球遊記（六六）〉"
+    }
+  ],
+  "ranks": [
+    {
+      "min": 8,
+      "title": "環球通",
+      "note": "你跟林獻堂一樣，走遍了世界。"
+    },
+    {
+      "min": 6,
+      "title": "老練旅人",
+      "note": "大部分地名都難不倒你。"
+    },
+    {
+      "min": 3,
+      "title": "見習旅人",
+      "note": "再多看幾篇遊記就更熟了。"
+    },
+    {
+      "min": 0,
+      "title": "剛出發的旅人",
+      "note": "沒關係，百年前的譯名本來就很難猜。"
+    }
+  ]
+}
