@@ -258,13 +258,59 @@
       "place": "paris",
       "phase": "europe",
       "mode": "land",
+      "verified": true,
+      "date": "1927-06-22"
+    },
+    {
+      "place": "london",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-06-27"
+    },
+    {
+      "place": "manchester",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-08-15"
+    },
+    {
+      "place": "liverpool",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "furness",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "glasgow",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "edinburgh",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "york",
+      "phase": "europe",
+      "mode": "land",
       "verified": true
     },
     {
       "place": "london",
       "phase": "europe",
       "mode": "land",
-      "verified": true
+      "verified": true,
+      "date": "1927-08-24"
     },
     {
       "place": "paris",
@@ -272,6 +318,19 @@
       "mode": "land",
       "verified": true,
       "date": "1927-10-03"
+    },
+    {
+      "place": "nancy",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-10-07"
+    },
+    {
+      "place": "strasbourg",
+      "phase": "europe",
+      "mode": "land",
+      "verified": false
     },
     {
       "place": "germany",
