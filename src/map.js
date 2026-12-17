@@ -371,12 +371,12 @@ export class TravelMap {
         const b = this.route.phases[phase];
         if (b) {
           this.onStatus({ state: "playing", phase: b });
-          this.map.flyToBounds(b.bounds, { duration: 1.6, easeLinearity: 0.2, padding: [40, 40] });
+          this.map.flyToBounds(b.bounds, { duration: 1.6 / this.speed, easeLinearity: 0.2, padding: [40, 40] });
           if (!(await this.wait(1750, run))) return;
         }
       }
       if (st.camera) {
-        this.map.flyToBounds(st.camera.bounds, { duration: 1.4, easeLinearity: 0.2, padding: [60, 60] });
+        this.map.flyToBounds(st.camera.bounds, { duration: 1.4 / this.speed, easeLinearity: 0.2, padding: [60, 60] });
         if (!(await this.wait(1500, run))) return;
       }
       if (st.note) this.onStatus({ state: "playing", note: st.note });
