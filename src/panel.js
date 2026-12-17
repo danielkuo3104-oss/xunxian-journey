@@ -1,5 +1,11 @@
 import { esc, STATUS_LABEL } from "./util.js";
 
+const QUOTE_BADGE = {
+  unverified: '<span class="badge badge--unverified">引文待對原文</span>',
+  db: '<span class="badge badge--partial">已對資料庫全文・出處待補</span>',
+  checked: '<span class="badge badge--confirmed">已對原文</span>',
+};
+
 function badge(status) {
   if (!status) return "";
   return `<span class="badge badge--${esc(status)}">${esc(STATUS_LABEL[status] || status)}</span>`;
@@ -23,7 +29,7 @@ function figure(img, { paper = false } = {}) {
 
 function quoteBlock(q) {
   return `<div class="quote">
-    <span class="tag">${esc(q.label || "原文")}</span>${q.status === "unverified" ? '<span class="badge badge--unverified">引文待對原文</span>' : ""}
+    <span class="tag">${esc(q.label || "原文")}</span>${QUOTE_BADGE[q.status] || ""}
     <blockquote>${esc(q.text)}</blockquote>
     ${q.plain ? `<p class="plain"><span class="tag tag--plain">白話</span>${esc(q.plain)}</p>` : ""}
     <cite>出處：${esc(q.source)}</cite>
