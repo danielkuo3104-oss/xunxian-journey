@@ -303,3 +303,22 @@ body.is-playing .legend { display: none; }
   .home-control .home-control__btn { padding: 8px 9px; font-size: 13px; }
   .leaflet-touch .leaflet-bar a { width: 34px; height: 34px; line-height: 34px; }
 }
+
+/* ---------- 手機播放時 ---------- */
+@media (max-width: 720px) {
+  /* 字卡避開左上角的縮放與主畫面按鈕，不再被蓋住 */
+  .map-caption { left: 64px; right: 8px; width: auto; transform: none; }
+  .map-caption__phase { flex-wrap: wrap; justify-content: center; gap: 0 8px; padding: 3px 10px; letter-spacing: 0.1em; }
+  .ph-label { font-size: 0.95rem; }
+  .ph-sub { font-size: 0.72rem; }
+  .pl-name { font-size: 1.3rem; }
+  .pl-date { font-size: 0.85rem; }
+  .map-caption__note { font-size: 0.76rem; }
+
+  /* 播放列高度固定：地名與日期固定放第二行，太長就省略，不會忽高忽低 */
+  body.is-playing .intro-card { padding: 8px 12px; }
+  body.is-playing .player__status {
+    flex-basis: 100%; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}

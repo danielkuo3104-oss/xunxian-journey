@@ -1,15 +1,23 @@
 import L from "leaflet";
 import { reducedMotion, formatDate, sleep } from "./util.js";
 
+/**
+ * 地圖顏色讀自 tokens.css。部分手機瀏覽器（例如 iOS 內建瀏覽器）執行程式時樣式表可能還沒套用，
+ * 讀到空字串會讓畫布用預設黑色畫陸地與航線，所以一律附上備用色，並延到建立地圖時才讀取。
+ */
 const COLOR = {
-  route: getCss("--c-accent"),
+  route: "#d9692b",
   dashed: "#a99f91",
-  land: getCss("--c-land"),
-  coast: getCss("--c-coast"),
+  land: "#faf7f0",
+  coast: "#8c8173",
 };
 
-function getCss(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function readColors() {
+  const css = getComputedStyle(document.documentElement);
+  const get = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+  COLOR.route = get("--c-accent", COLOR.route);
+  COLOR.land = get("--c-land", COLOR.land);
+  COLOR.coast = get("--c-coast", COLOR.coast);
 }
 
 /** 把經度調整到與前一點相差不超過 180 度，讓跨太平洋的路線不會繞回地圖另一端 */
@@ -75,6 +83,7 @@ export class TravelMap {
     this.runId = 0;
     // 網址加 ?speed=1.5 可加快播放（課堂時間緊時使用）
     this.speed = Math.min(4, Math.max(0.25, Number(new URLSearchParams(location.search).get("speed")) || 1));
+    readColors();
 
     this.map = L.map(el, {
       zoomSnap: 0.25,
@@ -330,8 +339,8 @@ export class TravelMap {
     this.map.fitBounds(
       mobile
         ? [
-            [0, -80],
-            [56, 126],
+            [0, -78],
+            [56, 142],
           ]
         : [
             [5, -226],
