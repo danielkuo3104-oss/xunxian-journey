@@ -48,6 +48,7 @@ export function renderPanel(p, { banner = "" } = {}) {
   if (!p.has_panel) {
     return `${head}
       ${p.summary ? `<section class="p-section"><p>${esc(p.summary)}</p></section>` : ""}
+      ${(p.images || []).some((i) => i.file) ? `<section class="p-section"><h3>歷史影像</h3>${p.images.filter((i) => i.file).map((i) => figure(i)).join("")}</section>` : ""}
       <section class="p-section"><div class="ph" style="aspect-ratio:auto;min-height:90px"><strong>內容整理中</strong><span>這個地點目前只有旅行節點資料</span></div></section>
       ${p.notes ? `<p class="p-notes">備註：${esc(p.notes)}</p>` : ""}`;
   }
