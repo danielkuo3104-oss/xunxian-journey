@@ -330,38 +330,108 @@
       "place": "strasbourg",
       "phase": "europe",
       "mode": "land",
-      "verified": false
+      "verified": true
     },
     {
-      "place": "germany",
+      "place": "heidelberg",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-10-09"
+    },
+    {
+      "place": "frankfurt",
       "phase": "europe",
       "mode": "land",
       "verified": true
     },
     {
-      "place": "denmark",
+      "place": "mainz",
+      "phase": "europe",
+      "mode": "sea",
+      "verified": true
+    },
+    {
+      "place": "koblenz",
+      "phase": "europe",
+      "mode": "sea",
+      "verified": true
+    },
+    {
+      "place": "bonn",
       "phase": "europe",
       "mode": "land",
       "verified": true
     },
     {
-      "place": "germany",
+      "place": "cologne",
       "phase": "europe",
       "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "berlin",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "copenhagen",
+      "phase": "europe",
+      "mode": "sea",
+      "verified": true,
+      "date": "1927-10-25"
+    },
+    {
+      "place": "odense",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-10-28"
+    },
+    {
+      "place": "hamburg",
+      "phase": "europe",
+      "mode": "sea",
       "verified": true,
       "date": "1927-10-29"
     },
     {
-      "place": "netherlands",
+      "place": "rotterdam",
       "phase": "europe",
       "mode": "land",
       "verified": true
     },
     {
-      "place": "belgium",
+      "place": "amsterdam",
       "phase": "europe",
       "mode": "land",
       "verified": true
+    },
+    {
+      "place": "hague",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "antwerp",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "brussels",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "ypres",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-11-07"
     },
     {
       "place": "paris",
@@ -371,11 +441,57 @@
       "date": "1927-11-10"
     },
     {
+      "place": "lyon",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-12-18"
+    },
+    {
+      "place": "marseille",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-12-20"
+    },
+    {
+      "place": "nice",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "monaco",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
       "place": "genoa",
       "phase": "europe",
       "mode": "land",
-      "verified": false,
-      "note": "由熱那亞入境待查核"
+      "verified": true,
+      "date": "1927-12-29"
+    },
+    {
+      "place": "pisa",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-12-30"
+    },
+    {
+      "place": "rome",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1927-12-30"
+    },
+    {
+      "place": "naples",
+      "phase": "europe",
+      "mode": "land",
+      "verified": false
     },
     {
       "place": "bern",

@@ -117,7 +117,10 @@ export class TravelMap {
     const boxes = regions.map((r) => {
       const b = L.latLngBounds(r.bounds);
       const rect = L.rectangle(b, { interactive: false, renderer: this.routeRenderer, color: COLOR.coast, weight: 1, opacity: 0.6, dashArray: "4 5", fill: false })
-        .bindTooltip(r.hint || `游標停留放大${r.name}`, { permanent: true, direction: "top", className: "hover-zone__hint", offset: [0, -2] })
+        .addTo(this.map);
+      L.tooltip({ permanent: true, direction: "top", className: "hover-zone__hint", offset: [0, -2] })
+        .setLatLng([b.getNorth(), b.getCenter().lng])
+        .setContent(r.hint || `游標停留放大${r.name}`)
         .addTo(this.map);
       const sync = () => rect.setStyle({ opacity: this.map.getZoom() < (r.max_zoom || 3) ? 0.6 : 0 });
       this.map.on("zoomend", sync);
