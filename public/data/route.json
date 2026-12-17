@@ -619,20 +619,76 @@
           40.4,
           -71
         ]
-      ]
+      ],
+      "date": "1928-03-20"
     },
     {
       "place": "washington",
       "phase": "america",
       "mode": "land",
-      "verified": true
+      "verified": true,
+      "date": "1928-04-10"
+    },
+    {
+      "place": "philadelphia",
+      "phase": "america",
+      "mode": "land",
+      "verified": false
+    },
+    {
+      "place": "newyork",
+      "phase": "america",
+      "mode": "land",
+      "verified": false
+    },
+    {
+      "place": "boston",
+      "phase": "america",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-04-18"
+    },
+    {
+      "place": "niagara",
+      "phase": "america",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-04-22"
+    },
+    {
+      "place": "chicago",
+      "phase": "america",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-04-23"
+    },
+    {
+      "place": "grandcanyon",
+      "phase": "america",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-04-27"
+    },
+    {
+      "place": "losangeles",
+      "phase": "america",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-04-28"
+    },
+    {
+      "place": "yosemite",
+      "phase": "america",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-04-29"
     },
     {
       "place": "sanfrancisco",
       "phase": "america",
       "mode": "land",
-      "verified": false,
-      "note": "中途城市順序待查核"
+      "verified": true,
+      "date": "1928-04-30"
     },
     {
       "place": "honolulu",

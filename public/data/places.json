@@ -1380,9 +1380,9 @@
     "lat": 40.71,
     "lng": -74.01,
     "has_panel": false,
-    "verification_status": "confirmed",
-    "date_label": "1928 年 3 月 20 日",
-    "summary": "3 月 14 日與次子猶龍自法國搭船赴美（船名研究記為 Achitania，應即 Aquitania 號，待查核），長子攀龍返回英國。",
+    "verification_status": "partial",
+    "date_label": "1928 年 3 月 20 日抵達",
+    "summary": "3 月 14 日由瑟堡搭阿機塔尼亞號出發，15、16 日風浪大，18 日船上做禮拜、午後賭賽浬程；20 日下午過自由女神像，三點半上岸，住賓夕法尼亞旅館。〈環球遊記（一一九）（一二〇）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": "",
     "label_world": true
   },
@@ -1396,9 +1396,9 @@
     "lat": 38.9,
     "lng": -77.04,
     "has_panel": false,
-    "verification_status": "confirmed",
-    "date_label": "1928 年 4 月 10 日自紐約前往",
-    "summary": "參觀國會與白宮，拿白宮對照臺灣總督府，羨慕美國的平民政治（線索：《臺灣新民報》第 360、361 號，待查核）。",
+    "verification_status": "partial",
+    "date_label": "1928 年 4 月 10 日抵達",
+    "summary": "原文：「余等於四月十日，午後由紐約出發，晚抵華盛頓」，當晚旅館客滿，改宿巴爾的摩爾。參觀白宮、印刷局、櫻花，並訪華盛頓故居（味嫩）。〈環球遊記（一二八）至（一三一）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": ""
   },
   {
@@ -1412,8 +1412,8 @@
     "lng": -75.17,
     "has_panel": false,
     "verification_status": "partial",
-    "date_label": "1928 年 4 月（日期待查核）",
-    "summary": "",
+    "date_label": "1928 年 4 月中旬（日期待查核）",
+    "summary": "由巴爾的摩爾兩小時多到費府。〈環球遊記（一三二）（一三三）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": ""
   },
   {
@@ -1427,8 +1427,8 @@
     "lng": -71.06,
     "has_panel": false,
     "verification_status": "partial",
-    "date_label": "1928 年 4 月（日期待查核）",
-    "summary": "以梁啟超《新大陸遊記》當導覽。",
+    "date_label": "1928 年 4 月 18–21 日",
+    "summary": "4 月 18 日由紐約中央車站出發，下午 3:20 抵波士頓；21 日晚上六點搭臥車離開。〈環球遊記（一三四）至（一三九）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": ""
   },
   {
@@ -1442,8 +1442,8 @@
     "lng": -79.07,
     "has_panel": false,
     "verification_status": "partial",
-    "date_label": "1928 年 4 月（日期待查核）",
-    "summary": "「因耐亞嘎拉河之河道有高低，年堙月久，河水衝為深潭，而遂成此大瀑布。」（《臺灣新民報》第 371 號，待查核）",
+    "date_label": "1928 年 4 月 22 日",
+    "summary": "早上 7:40 抵布法羅，9:10 到尼加拉；過橋時先後向美國、加拿大關員出示護照，「臨流撮影，以作紀念」。〈環球遊記（一三九）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": ""
   },
   {
@@ -1457,8 +1457,8 @@
     "lng": -87.63,
     "has_panel": false,
     "verification_status": "partial",
-    "date_label": "1928 年 4 月（日期待查核）",
-    "summary": "",
+    "date_label": "1928 年 4 月 23–24 日",
+    "summary": "23 日早上 8:50 抵芝加哥，旅館面對密西根湖，參觀屠宰場；24 日晚上八點西行。〈環球遊記（一四〇）至（一四二）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": ""
   },
   {
@@ -1472,7 +1472,7 @@
     "lng": -112.14,
     "has_panel": true,
     "verification_status": "partial",
-    "date_label": "1928 年 4–5 月（日期待查核）",
+    "date_label": "1928 年 4 月 27 日",
     "summary": "橫越美國往西途中，林獻堂來到大峽谷，用一句話形容眼前的景色。這一路上他也第一次搭乘飛機。",
     "quotes": [
       {
@@ -1501,7 +1501,7 @@
     },
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Grand+Canyon+National+Park",
     "maps_label": "在 Google 地圖查看今日大峽谷",
-    "notes": "美國境內各城市的先後順序待查核。"
+    "notes": "美國境內各城市的先後順序待查核。第一四三回：「二十七日朝七點十五分抵大深谷」，晚上八點離開。（依臺灣文獻全文資料庫全文，待原件核對）"
   },
   {
     "id": "losangeles",
@@ -1514,9 +1514,25 @@
     "lng": -118.24,
     "has_panel": false,
     "verification_status": "partial",
-    "date_label": "1928 年 4–5 月（日期待查核）",
-    "summary": "",
+    "date_label": "1928 年 4 月 28 日（推算）",
+    "summary": "由大峽谷夜車，下午兩點抵羅府；在此第一次搭飛機，「余與猶龍同乘」。〈環球遊記（一四三）至（一四五）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
     "notes": ""
+  },
+  {
+    "id": "yosemite",
+    "name_zh": "優勝美地",
+    "name_period": "約森密忒公園",
+    "name_en": "Yosemite",
+    "type": "sight",
+    "country": "美國",
+    "lat": 37.75,
+    "lng": -119.59,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 4 月 29–30 日（推算）",
+    "summary": "晚上由羅府出發，次日凌晨到麥舍德車站，沿麥舍德河入山，住一晚。〈環球遊記（一四六）〉。（依臺灣文獻全文資料庫全文，待原件核對）",
+    "notes": "",
+    "label_dir": "right"
   },
   {
     "id": "sanfrancisco",
@@ -1529,7 +1545,7 @@
     "lng": -122.42,
     "has_panel": true,
     "verification_status": "confirmed",
-    "date_label": "1928 年 5 月 2 日抵達，5 月 9 日啟航",
+    "date_label": "1928 年 4 月 30 日（推算）或 5 月 2 日抵達，5 月 9 日啟航",
     "summary": "美國之行約五十天後，1928 年 5 月 9 日，林獻堂和次子猶龍在舊金山登上天洋丸，準備橫渡太平洋回東方。船要開時，船上奏樂，岸上送行的人唱歌相和。",
     "quotes": [
       {
@@ -1563,7 +1579,7 @@
     },
     "maps_url": "https://www.google.com/maps/search/?api=1&query=San+Francisco+Ferry+Building",
     "maps_label": "在 Google 地圖查看今日舊金山港灣",
-    "notes": "原件第一五〇回可見「五月九日」與「天洋丸」字樣，離開舊金山的日期與船名待逐字核對。",
+    "notes": "原件第一五〇回可見「五月九日」與「天洋丸」字樣，離開舊金山的日期與船名待逐字核對。依第一四六、一四七回前後文推算 4 月 30 日晚經奧克蘭渡輪抵達；研究記 5 月 2 日，兩說並存。",
     "label_world": true,
     "label_dir": "left"
   },
