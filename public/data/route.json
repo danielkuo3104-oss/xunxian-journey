@@ -491,24 +491,76 @@
       "place": "naples",
       "phase": "europe",
       "mode": "land",
+      "verified": false,
+      "note": "羅馬 → 拿坡里（日期待查核）"
+    },
+    {
+      "place": "rome",
+      "phase": "europe",
+      "mode": "land",
+      "verified": false
+    },
+    {
+      "place": "florence",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-01-08"
+    },
+    {
+      "place": "venice",
+      "phase": "europe",
+      "mode": "land",
+      "verified": false
+    },
+    {
+      "place": "milan",
+      "phase": "europe",
+      "mode": "land",
       "verified": false
     },
     {
       "place": "bern",
       "phase": "europe",
       "mode": "land",
-      "verified": false,
-      "note": "義大利境內順序待查核"
+      "verified": true,
+      "date": "1928-01-14"
+    },
+    {
+      "place": "geneva",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
     },
     {
       "place": "paris",
       "phase": "europe",
       "mode": "land",
-      "verified": true,
+      "verified": false,
       "date": "1928-01-19"
     },
     {
-      "place": "spain",
+      "place": "nice",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-02-06"
+    },
+    {
+      "place": "marseille",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "barcelona",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-02-19"
+    },
+    {
+      "place": "madrid",
       "phase": "europe",
       "mode": "land",
       "verified": true
@@ -517,8 +569,14 @@
       "place": "sansebastian",
       "phase": "europe",
       "mode": "land",
+      "verified": true
+    },
+    {
+      "place": "bordeaux",
+      "phase": "europe",
+      "mode": "land",
       "verified": true,
-      "note": "馬德里 → 聖塞巴斯提安，2/25 經波爾多回巴黎"
+      "date": "1928-02-25"
     },
     {
       "place": "paris",
@@ -528,16 +586,19 @@
       "date": "1928-02-27"
     },
     {
+      "place": "cherbourg",
+      "phase": "europe",
+      "mode": "land",
+      "verified": true,
+      "date": "1928-03-14"
+    },
+    {
       "place": "newyork",
       "phase": "atlantic",
       "mode": "sea",
       "verified": true,
-      "note": "3 月 14 日離法，橫渡大西洋（出發港待查核）",
+      "note": "3 月 14 日由瑟堡搭阿機塔尼亞號橫渡大西洋",
       "via": [
-        [
-          48.7,
-          -1
-        ],
         [
           48.9,
           -6
