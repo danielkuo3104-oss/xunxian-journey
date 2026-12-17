@@ -1,0 +1,21 @@
+// 由 world-atlas（Natural Earth 1:50m）產生地圖陸地資料：public/data/land.json
+// 處理跨換日線的多邊形，並移除南極洲。執行：node scripts/build-land.cjs
+const fs = require("fs");
+const { feature } = require("topojson-client");
+const topo = require("world-atlas/land-50m.json");
+const g = feature(topo, topo.objects.land);
+const round = ([x, y]) => [+x.toFixed(2), +y.toFixed(2)];
+const out = [];
+for (const f of g.features) {
+  const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+  for (const poly of polys) {
+    const outer = poly[0];
+    const xs = outer.map((p) => p[0]);
+    const ys = outer.map((p) => p[1]);
+    if (Math.max(...ys) < -55) continue; // 南極洲與周邊島嶼
+    const wraps = Math.max(...xs) - Math.min(...xs) > 300;
+    out.push(poly.map((ring) => ring.map(([x, y]) => round([wraps && x < -150 ? x + 360 : x, y]))));
+  }
+}
+fs.writeFileSync("public/data/land.json", JSON.stringify({ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: out } }));
+console.log("polygons:", out.length);

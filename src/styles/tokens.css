@@ -1,0 +1,42 @@
+/* 設計變數：換色、換字體只改這個檔案 */
+:root {
+  /* 色彩 */
+  --c-bg: #f5f0e6;          /* 米白：背景 */
+  --c-surface: #fbf8f2;     /* 淺米：卡片、面板 */
+  --c-ink: #1c1a17;         /* 墨黑：標題、內文、導覽列 */
+  --c-muted: #6e655b;       /* 灰褐：註釋、出處 */
+  --c-accent: #d9692b;      /* 復古橘：路線、按鈕 */
+  --c-accent-dark: #b4521c; /* 焦橘：hover、橘色文字 */
+  --c-sea: #e6e0d4;         /* 地圖海洋 */
+  --c-land: #f8f4ec;        /* 地圖陸地 */
+  --c-coast: #8c8173;       /* 海岸線 */
+  --c-line: #c9c1b4;        /* 分隔線、待查核虛線 */
+  --c-opening-bg: #0e0d0b;  /* 開場底色 */
+  --c-opening-text: #f2eee6;
+
+  /* 字體 */
+  --f-serif: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", serif;
+  --f-sans: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* 字級 */
+  --fs-h1: clamp(1.4rem, 2.4vw, 1.9rem);
+  --fs-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --fs-h3: 1.15rem;
+  --fs-body: 1rem;
+  --fs-small: 0.82rem;
+
+  /* 間距與圓角 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --radius: 2px;
+
+  /* 動畫時間 */
+  --t-fast: 180ms;
+  --t-panel: 300ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --panel-w: 460px;
+}

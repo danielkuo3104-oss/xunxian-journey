@@ -1,0 +1,46 @@
+{
+  "_說明": "依實際旅行順序排列，不是報紙連載順序。verified=false 的路段畫成虛線。phase 用來在播放時切換鏡頭。",
+  "stops": [
+    { "place": "keelung", "phase": "asia" },
+    { "place": "xiamen", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "shantou", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "hongkong", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "singapore", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "penang", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "colombo", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "aden", "phase": "asia", "mode": "sea", "verified": true },
+    { "place": "suez", "phase": "africa", "mode": "sea", "verified": false, "note": "上岸港口待查核" },
+    { "place": "cairo", "phase": "africa", "mode": "land", "verified": false, "note": "乘汽車越過沙漠" },
+    { "place": "portsaid", "phase": "africa", "mode": "land", "verified": true, "note": "搭火車經伊斯梅里亞" },
+    { "place": "marseille", "phase": "europe", "mode": "sea", "verified": true },
+    { "place": "paris", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "london", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "paris", "phase": "europe", "mode": "land", "verified": true, "date": "1927-10-03" },
+    { "place": "germany", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "denmark", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "germany", "phase": "europe", "mode": "land", "verified": true, "date": "1927-10-29" },
+    { "place": "netherlands", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "belgium", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "paris", "phase": "europe", "mode": "land", "verified": true, "date": "1927-11-10" },
+    { "place": "genoa", "phase": "europe", "mode": "land", "verified": false, "note": "由熱那亞入境待查核" },
+    { "place": "bern", "phase": "europe", "mode": "land", "verified": false, "note": "義大利境內順序待查核" },
+    { "place": "paris", "phase": "europe", "mode": "land", "verified": true, "date": "1928-01-19" },
+    { "place": "spain", "phase": "europe", "mode": "land", "verified": true },
+    { "place": "paris", "phase": "europe", "mode": "land", "verified": true, "date": "1928-02-27" },
+    { "place": "newyork", "phase": "america", "mode": "sea", "verified": true, "note": "3 月 14 日離法，橫渡大西洋（出發港待查核）" },
+    { "place": "washington", "phase": "america", "mode": "land", "verified": true },
+    { "place": "sanfrancisco", "phase": "america", "mode": "land", "verified": false, "note": "中途城市順序待查核" },
+    { "place": "honolulu", "phase": "pacific", "mode": "sea", "verified": true },
+    { "place": "yokohama", "phase": "pacific", "mode": "sea", "verified": true, "note": "5 月 19 日越過換日線" }
+  ],
+  "after": [
+    { "from": "yokohama", "to": "keelung", "label": "同年 11 月返臺", "verified": false }
+  ],
+  "phases": {
+    "asia": { "label": "亞洲", "bounds": [[-5, 40], [32, 125]] },
+    "africa": { "label": "非洲", "bounds": [[20, 20], [46, 40]] },
+    "europe": { "label": "歐洲約九個月", "bounds": [[36, -10], [58, 18]] },
+    "america": { "label": "美國約五十天", "bounds": [[28, -128], [46, -66]] },
+    "pacific": { "label": "太平洋", "bounds": [[15, -225], [45, -118]] }
+  }
+}

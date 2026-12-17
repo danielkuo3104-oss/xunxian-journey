@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>尋獻之旅｜林獻堂的環球紀行</title>
+    <meta name="description" content="百年前，林獻堂出發探索了世界。現在，換你出發。以互動地圖探索林獻堂 1927–1928 年的環球旅行與《環球遊記》史料。" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- 開場序幕：內容同時存在 HTML 中，搜尋引擎與螢幕閱讀器可直接讀取 -->
+    <div id="opening" class="opening" role="dialog" aria-label="開場" hidden>
+      <p class="opening__line" data-line="1"></p>
+      <p class="opening__line" data-line="2"></p>
+      <button class="opening__skip" type="button">跳過</button>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand__name" data-text="site_name">尋獻之旅</h1>
+        <span class="brand__sub" data-text="site_subtitle">林獻堂的環球紀行</span>
+      </div>
+      <nav class="actions">
+        <button id="btn-depart" class="btn btn--solid" type="button">獻在出發</button>
+        <button id="btn-quiz" class="btn btn--outline" type="button">獻在去哪<small>你的世界座標</small></button>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <div id="map" class="map" aria-label="林獻堂環球旅行路線地圖"></div>
+
+      <section class="intro-card" aria-label="簡介">
+        <p class="intro-card__slogan">
+          <span data-text="slogan_1">百年前，林獻堂出發探索了世界。</span><br />
+          <span data-text="slogan_2">現在，換你出發。</span>
+        </p>
+        <p class="intro-card__text" data-text="intro"></p>
+        <div class="player">
+          <button id="btn-play" class="btn btn--small" type="button">▶ 播放旅程</button>
+          <button id="btn-replay" class="btn btn--small btn--ghost" type="button">↺ 重新播放</button>
+          <span id="player-status" class="player__status" aria-live="polite"></span>
+        </div>
+        <ul class="legend">
+          <li><i class="lg lg--full"></i>有完整介紹</li>
+          <li><i class="lg lg--node"></i>旅行節點</li>
+          <li><i class="lg lg--line"></i>已有研究依據</li>
+          <li><i class="lg lg--dash"></i>待查核</li>
+        </ul>
+        <p class="intro-card__notice" data-text="route_notice"></p>
+      </section>
+
+      <aside id="panel" class="panel" aria-hidden="true" aria-label="地點資訊">
+        <button class="panel__close" type="button" aria-label="關閉">×</button>
+        <div class="panel__body"></div>
+      </aside>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <div id="quiz" class="quiz" hidden role="dialog" aria-modal="true" aria-label="獻在去哪">
+      <div class="quiz__card">
+        <button class="quiz__close" type="button" aria-label="關閉">×</button>
+        <div class="quiz__body"></div>
+      </div>
+    </div>
+
+    <footer class="credits" data-text="credits"></footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,956 @@
+[
+  {
+    "id": "keelung",
+    "name_zh": "基隆",
+    "name_period": "基隆",
+    "name_en": "Keelung",
+    "type": "city",
+    "country": "臺灣",
+    "lat": 25.13,
+    "lng": 121.74,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 5 月 15 日出發",
+    "summary": "1927 年 5 月 15 日，林獻堂帶著次子林猶龍在基隆登上鳳山丸，展開約一年的環球旅行。出發前他已猶豫數月：同志多勸他中止，三月又騎驢跌傷手臂，加上臺灣銀行海外分行暫停營業，行程一延再延。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "十五日率次男猶龍發臺北，五弟等十數人，又特送至鳳山丸船中，鑼聲一響，道聲珍重，雖曰萬里壯遊，亦不禁悵然久之。",
+        "plain": "鑼聲一響、互道珍重，雖說是萬里壯遊，還是忍不住惆悵了許久。",
+        "source": "《環球遊記》〈發軔〉（刊載期號待查核）",
+        "status": "unverified"
+      },
+      {
+        "label": "原文",
+        "text": "余之蓄志漫遊於今十有八年矣。爾時攀龍十歲猶龍九歲，率之留學東京則發此大願，謂二子若能俱畢業大學，卽率之同作歐美漫遊。",
+        "plain": "十八年前帶兩個兒子到東京留學時，他就許下心願：兩人都大學畢業後，要帶他們一起去歐美。",
+        "source": "《臺灣民報》第 171 號，1927 年 8 月 28 日，第 7 版（待原件核對）",
+        "status": "unverified"
+      }
+    ],
+    "context": "1927 年 1 月臺灣文化協會分裂，林獻堂一派退出；蔡惠如、蔣渭水曾希望他把旅費留給《臺灣民報》改辦日刊。他在海外靠臺灣銀行的旅行信用狀領取旅費。",
+    "analysis": "出發時「亦不禁悵然久之」，一年後在舊金山離開時又「尚有戀戀之意」，一去一回都帶著不捨。",
+    "images": [
+      {
+        "file": "",
+        "kind": "史料",
+        "caption": "臺灣銀行旅行信用狀（樣本）",
+        "source": "《臺灣銀行四十年誌》（1939）"
+      },
+      {
+        "file": "",
+        "kind": "報紙",
+        "caption": "林獻堂申請護照、預定出發的報導",
+        "source": "《臺灣日日新報》1926 年 2 月 6 日（日文版第 5 版）／2 月 7 日（漢文版第 4 版）"
+      }
+    ],
+    "newspaper": [
+      {
+        "file": "",
+        "caption": "〈環球遊記〉第一回",
+        "source": "《臺灣民報》第 171 號，1927-08-28，第 7 版（待補截圖）"
+      }
+    ],
+    "modern": {
+      "file": "",
+      "caption": "今日基隆港（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E6%B8%AF",
+    "maps_label": "在 Google 地圖查看今日基隆港",
+    "notes": "1928 年 11 月 8 日返抵基隆（陳岫傑引《臺灣民報》；許雪姬研究記為 11 月 10 日）。",
+    "label_world": true
+  },
+  {
+    "id": "xiamen",
+    "name_zh": "廈門",
+    "name_period": "廈門",
+    "name_en": "Xiamen (Amoy)",
+    "type": "city",
+    "country": "中國",
+    "lat": 24.48,
+    "lng": 118.09,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 5 月 16 日",
+    "summary": "出發第二天船停廈門，林獻堂上岸走了一圈，記下當局拆屋修溝、一位老婦人拿不到任何補償的事。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "不得當局一文之補償，以致憂憤而死。",
+        "plain": "拿不到當局一文錢的補償，最後憂憤而死。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "context": "",
+    "analysis": "從旅程第二天開始，他看的就不只是風景，也在看政府怎麼對待人民。",
+    "images": [],
+    "newspaper": [],
+    "modern": null,
+    "maps_url": "",
+    "maps_label": "",
+    "notes": ""
+  },
+  {
+    "id": "shantou",
+    "name_zh": "汕頭",
+    "name_period": "汕頭",
+    "name_en": "Shantou (Swatow)",
+    "type": "city",
+    "country": "中國",
+    "lat": 23.35,
+    "lng": 116.68,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 5 月 17 日",
+    "summary": "",
+    "notes": "日期依許雪姬研究。"
+  },
+  {
+    "id": "hongkong",
+    "name_zh": "香港",
+    "name_period": "香港",
+    "name_en": "Hong Kong",
+    "type": "city",
+    "country": "英屬香港",
+    "lat": 22.3,
+    "lng": 114.17,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 5 月 18 日",
+    "summary": "報告記載在此轉乘鹿島丸（待查核）。",
+    "notes": ""
+  },
+  {
+    "id": "singapore",
+    "name_zh": "新嘉坡",
+    "name_period": "新嘉坡",
+    "name_en": "Singapore",
+    "type": "city",
+    "country": "英屬海峽殖民地",
+    "lat": 1.29,
+    "lng": 103.85,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 5 月 26 日",
+    "summary": "今新加坡。",
+    "notes": ""
+  },
+  {
+    "id": "penang",
+    "name_zh": "檳榔嶼",
+    "name_period": "彼南",
+    "name_en": "Penang",
+    "type": "city",
+    "country": "英屬海峽殖民地",
+    "lat": 5.41,
+    "lng": 100.33,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 5 月 29 日",
+    "summary": "今馬來西亞檳城。",
+    "notes": ""
+  },
+  {
+    "id": "colombo",
+    "name_zh": "錫蘭（可倫坡）",
+    "name_period": "古倫母",
+    "name_en": "Colombo, Ceylon",
+    "type": "city",
+    "country": "英屬錫蘭",
+    "lat": 6.93,
+    "lng": 79.85,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1927 年 6 月 2 日",
+    "summary": "",
+    "notes": "「古倫母」對應今日斯里蘭卡可倫坡，地名對應待查核。"
+  },
+  {
+    "id": "aden",
+    "name_zh": "亞丁",
+    "name_period": "亞丁",
+    "name_en": "Aden",
+    "type": "city",
+    "country": "英屬亞丁",
+    "lat": 12.79,
+    "lng": 45.02,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 6 月 10 日",
+    "summary": "今葉門亞丁。",
+    "notes": ""
+  },
+  {
+    "id": "suez",
+    "name_zh": "蘇伊士",
+    "name_period": "蘇彝士",
+    "name_en": "Suez",
+    "type": "city",
+    "country": "埃及",
+    "lat": 29.97,
+    "lng": 32.55,
+    "has_panel": false,
+    "verification_status": "unverified",
+    "date_label": "1927 年 6 月（日期待查核）",
+    "summary": "講稿記在蘇伊士上岸，再乘汽車穿越沙漠到開羅。",
+    "notes": "上岸港口待查核。"
+  },
+  {
+    "id": "cairo",
+    "name_zh": "開羅",
+    "name_period": "開羅",
+    "name_en": "Cairo",
+    "type": "city",
+    "country": "埃及",
+    "lat": 30.04,
+    "lng": 31.24,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 6 月 14 日",
+    "summary": "船入紅海後，林獻堂在埃及上岸，乘汽車穿越沙漠到開羅，遊覽金字塔、清真寺與博物館，在博物館看到圖坦卡門（遊記作「旦加免王」）的黃金棺。之後從開羅搭火車，沿蘇伊士運河經伊斯梅里亞到賽德港，再搭船前往歐洲。遊記為埃及寫了〈開羅〉、〈埃及之獨立〉兩節。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "在車中看河，不過如一小溝而己。那知此河竣工之日，卽縮短歐亞交通之途三千餘浬，其功豈不偉哉？",
+        "plain": "從火車上看，運河不過像一條小水溝；但它完工後，歐亞之間的航程縮短了三千多浬，功勞真是偉大。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "那知此河竣工之日，卽縮短歐亞交通之途三千餘浬，其功豈不偉哉？",
+    "context": "蘇伊士運河北接地中海的賽德港、南通紅海的蘇伊士，1869 年通航，由法國人雷賽布主導開鑿；1875 年英國買下埃及持有的運河股份。開通前，歐亞船隻必須繞行非洲南端的好望角。",
+    "analysis": "他不只欣賞風景，也看見現代工程怎麼改變世界的距離。",
+    "images": [
+      {
+        "file": "",
+        "kind": "歷史照片",
+        "caption": "蘇伊士運河，1890 年",
+        "source": "美國國會圖書館藏（授權待確認）"
+      }
+    ],
+    "newspaper": [],
+    "modern": {
+      "file": "",
+      "caption": "今日吉薩金字塔（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Giza+Pyramids",
+    "maps_label": "在 Google 地圖查看今日吉薩金字塔",
+    "notes": "去程（汽車越沙漠）與回程（火車經伊斯梅里亞）依陳岫傑研究及相關文章整理；確切上岸港口待查核。",
+    "label_world": true
+  },
+  {
+    "id": "portsaid",
+    "name_zh": "賽德港",
+    "name_period": "波西士",
+    "name_en": "Port Said",
+    "type": "city",
+    "country": "埃及",
+    "lat": 31.26,
+    "lng": 32.3,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 6 月 15 日",
+    "summary": "自此搭船進入地中海。",
+    "notes": ""
+  },
+  {
+    "id": "marseille",
+    "name_zh": "馬賽",
+    "name_period": "馬爾塞",
+    "name_en": "Marseille",
+    "type": "city",
+    "country": "法國",
+    "lat": 43.3,
+    "lng": 5.37,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1927 年 6 月 19 日（一說 21 日）",
+    "summary": "登上歐洲大陸。據許雪姬研究，長子林攀龍在此加入行程。",
+    "notes": "抵達日：許雪姬記 6/19，陳岫傑記 6/21。"
+  },
+  {
+    "id": "paris",
+    "name_zh": "巴黎",
+    "name_period": "巴黎",
+    "name_en": "Paris",
+    "type": "city",
+    "country": "法國",
+    "lat": 48.86,
+    "lng": 2.35,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 6 月 22 日首次抵達，前後進出五次",
+    "summary": "巴黎是林獻堂停留最久、印象最好的城市，被他當成歐洲的大本營：往返英國、德國、義大利、瑞士、西班牙之後都回到這裡，前後住了將近三個月。他走訪康科特廣場、凱旋門、偉人廟、拿破崙墓與克呂尼博物館；1927 年 11 月 11 日逢平和紀念日，親自到凱旋門觀禮。1928 年 3 月 14 日離開法國前往美國。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "余寓居於巴黎，前後統計近有三個月之久，而未嘗感着懨惓，反覺其趣味津津不盡哩！今將與之訣別……際此枝頭嫩綠正在漏洩春光，一年的好時節從茲開始，而我竟舍之而去，不得與春同住此平生所愛的都市，言念及此不禁為之黯然。",
+        "plain": "在巴黎前後住了將近三個月，從來不覺得厭倦；一想到不能留下來度過巴黎的春天，就忍不住難過。",
+        "source": "《環球遊記》，記 1928 年 3 月離開巴黎（刊載期號待查核）",
+        "status": "unverified"
+      },
+      {
+        "label": "原文",
+        "text": "每週星期一、二、三三夜，要坐頭等坐位之人，須穿相當的禮服……余初來不知，亦被其拒絕，乃由一等坐位降為二等坐位。",
+        "plain": "大歌劇場的頭等座要穿禮服，他一開始不知道，被拒於門外，只好改坐二等座。",
+        "source": "《環球遊記》（三）（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "不得與春同住此平生所愛的都市，言念及此不禁為之黯然。",
+    "context": "",
+    "analysis": "「平生所愛的都市」是整部遊記裡，他少數這麼直接表達喜愛的地方。他的旅行不只是考察，也有真正的喜愛與感性。",
+    "images": [
+      {
+        "file": "",
+        "kind": "歷史照片",
+        "caption": "林獻堂父子三人攝於巴黎街頭",
+        "source": "天下雜誌提供（授權待確認）"
+      }
+    ],
+    "newspaper": [
+      {
+        "file": "",
+        "caption": "「平生所愛的都市」所在的一回",
+        "source": "期號待查核（待補截圖）"
+      }
+    ],
+    "modern": {
+      "file": "",
+      "caption": "今日凱旋門（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris",
+    "maps_label": "在 Google 地圖查看今日凱旋門",
+    "notes": "停留時間：許雪姬研究約 81 天；遊記自述「近有三個月」。",
+    "label_world": true
+  },
+  {
+    "id": "london",
+    "name_zh": "倫敦",
+    "name_period": "倫敦",
+    "name_en": "London",
+    "type": "city",
+    "country": "英國",
+    "lat": 51.51,
+    "lng": -0.13,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 6 月 27 日至 10 月 2 日",
+    "summary": "1927 年 6 月 27 日，父子三人從巴黎抵達倫敦，借住長子攀龍的租屋處，以倫敦為中心遊覽約三個多月，其中 8 月 31 日至 9 月 17 日生病休養。他 7 月 8 日、8 月 27 日兩度到議院旁聽，7 月 27 日、8 月 5 日兩度參觀大英博物館，也遊覽西敏寺、倫敦塔、泰晤士河與各大公園，並常搭地下鐵。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "英人幾無一人不識字，幾無一人不讀新聞，故其國民皆略能洞悉世界大勢，比他國民較為進步，未始不是能讀新聞之賜也。",
+        "plain": "英國人幾乎人人識字、人人讀報，所以能了解世界大勢；這份進步，要歸功於讀報。",
+        "source": "〈環球遊記（十七）〉，《臺灣民報》第 198 號，1928 年 3 月 4 日，第 7 版（待原件核對）",
+        "status": "unverified"
+      },
+      {
+        "label": "日記",
+        "text": "雨，快晴，十點半同到展覽會街觀域多利亞博物館，其中陳列有古物，亦有近代物，有乾隆君在圓明園所坐的寶座及花瓶，雕刻甚精美。",
+        "plain": "在維多利亞與艾伯特博物館，他看到乾隆皇帝在圓明園坐過的寶座和花瓶。",
+        "source": "《灌園先生日記》，1927 年 8 月 8 日",
+        "status": "unverified"
+      },
+      {
+        "label": "原文",
+        "text": "地中之空氣與地上不同，寒時而溫煖，熱時而清凉。",
+        "plain": "地下鐵裡冬暖夏涼，比地面舒服。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "英人幾無一人不識字，幾無一人不讀新聞，故其國民皆略能洞悉世界大勢。",
+    "context": "",
+    "analysis": "博物館、議會與公共交通，都是他認識現代都市的窗口。他看見讀報讓人民了解世界，於是也把自己的見聞寫成遊記寄回臺灣刊登。",
+    "images": [
+      {
+        "file": "",
+        "kind": "歷史照片",
+        "caption": "林獻堂（中）與長子林攀龍（右）、次子林猶龍（左）在倫敦，1927 年",
+        "source": "霧峰林家花園林獻堂博物館園區網站（授權待確認）"
+      }
+    ],
+    "newspaper": [
+      {
+        "file": "",
+        "caption": "〈環球遊記（十七）〉",
+        "source": "《臺灣民報》第 198 號，1928-03-04，第 7 版（待補截圖）"
+      },
+      {
+        "file": "",
+        "caption": "〈環球遊記（十八）〉曼徹斯特旅館趣事",
+        "source": "《臺灣民報》第 199 號，1928-03-11，第 8 版（待補截圖）"
+      }
+    ],
+    "modern": {
+      "file": "",
+      "caption": "今日大英博物館（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=British+Museum+London",
+    "maps_label": "在 Google 地圖查看今日大英博物館",
+    "notes": "英國停留天數：許雪姬研究算 98 天（6/27–10/2），天下雜誌記 99 天，差異應在頭尾是否都計入。",
+    "label_world": true,
+    "label_dir": "left"
+  },
+  {
+    "id": "germany",
+    "name_zh": "德國",
+    "name_period": "德國",
+    "name_en": "Germany",
+    "type": "country",
+    "country": "德國",
+    "lat": 51.2,
+    "lng": 10.4,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1927 年 10 月 9 日入境；10 月 29 日再入境",
+    "summary": "到訪城市線索：柏林、海德堡、法蘭克福、波昂、科隆、德勒斯登、漢堡（各城日期待查核）。",
+    "notes": "國家層級節點；講稿記 10/15 抵柏林，待查核。"
+  },
+  {
+    "id": "denmark",
+    "name_zh": "丹麥",
+    "name_period": "丹麥",
+    "name_en": "Denmark",
+    "type": "country",
+    "country": "丹麥",
+    "lat": 55.9,
+    "lng": 10.0,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 10 月 25 日",
+    "summary": "",
+    "notes": "國家層級節點。"
+  },
+  {
+    "id": "netherlands",
+    "name_zh": "荷蘭",
+    "name_period": "荷蘭",
+    "name_en": "Netherlands",
+    "type": "country",
+    "country": "荷蘭",
+    "lat": 52.2,
+    "lng": 5.3,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 10 月 31 日",
+    "summary": "",
+    "notes": "國家層級節點。"
+  },
+  {
+    "id": "belgium",
+    "name_zh": "比利時",
+    "name_period": "比利時",
+    "name_en": "Belgium",
+    "type": "country",
+    "country": "比利時",
+    "lat": 50.6,
+    "lng": 4.5,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1927 年 11 月 4 日",
+    "summary": "曾走訪一戰戰場。",
+    "notes": "國家層級節點。"
+  },
+  {
+    "id": "genoa",
+    "name_zh": "熱那亞",
+    "name_period": "熱那亞",
+    "name_en": "Genoa",
+    "type": "city",
+    "country": "義大利",
+    "lat": 44.41,
+    "lng": 8.93,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1927 年 12 月 29 日進入義大利",
+    "summary": "義大利境內走訪羅馬、拿坡里、龐貝、佛羅倫斯、威尼斯、米蘭，各城先後順序待查核。",
+    "notes": "12/29 進入義大利依許雪姬研究；由熱那亞入境依講稿，待查核。"
+  },
+  {
+    "id": "rome",
+    "name_zh": "羅馬",
+    "name_period": "羅馬",
+    "name_en": "Rome",
+    "type": "city",
+    "country": "義大利",
+    "lat": 41.9,
+    "lng": 12.5,
+    "has_panel": true,
+    "verification_status": "partial",
+    "date_label": "1927 年底至 1928 年初（日期待查核）",
+    "summary": "在羅馬，林獻堂參觀聖彼得寺、古競技場與古代浴場，記下麥利霏噴水池（今特雷維噴泉）投錢祈願的民俗，也觀察到羅馬人過元旦的方式與東洋大不相同。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "東洋元旦……飲酒高歌，以盡一日之歡娛。羅馬的元旦則不然，市街買賣並不休止。",
+        "plain": "東方人過元旦要飲酒高歌、盡情歡樂；羅馬的元旦卻照常做生意，歐洲人更重視聖誕節。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      },
+      {
+        "label": "原文",
+        "text": "今日朝鮮李王覩厄曼紐厄爾二世之銅像，未知其作如何之感想？",
+        "plain": "旅館掛著日本國旗，因為朝鮮李王也住在這裡。他好奇：李王看到義大利統一者的銅像，會有什麼感想？",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "羅馬的元旦則不然，市街買賣並不休止。",
+    "context": "「朝鮮李王」指李垠，朝鮮王朝末代皇太子；韓國被日本併吞後，日本稱他為「李王」。1927–28 年他也在歐洲旅行。",
+    "analysis": "一句對李王的提問，透露出殖民地知識分子在國家統一紀念物前的複雜心情。",
+    "images": [],
+    "newspaper": [],
+    "modern": {
+      "file": "",
+      "caption": "今日特雷維噴泉（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Trevi+Fountain+Rome",
+    "maps_label": "在 Google 地圖查看今日特雷維噴泉",
+    "notes": "是否在羅馬度過 1928 年元旦，研究文獻未載明日期，待查核。"
+  },
+  {
+    "id": "naples",
+    "name_zh": "拿坡里",
+    "name_period": "拿坡里",
+    "name_en": "Naples",
+    "type": "city",
+    "country": "義大利",
+    "lat": 40.85,
+    "lng": 14.27,
+    "has_panel": true,
+    "verification_status": "partial",
+    "date_label": "1927 年底至 1928 年初（日期待查核）",
+    "summary": "林獻堂在拿坡里走訪龐貝古城（遊記作「潘沛依」），並詳細介紹維蘇威火山。他說明龐貝被「沙灰碎石」掩埋，所以容易發掘；被石流掩埋的赫庫蘭尼姆則「永遠不得復重見」。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "「石流」是山中的石塊被火融化，如水流出……當其流出之時，完全像一條火河，其所經之處，無不焚毀。",
+        "plain": "「石流」就是岩漿：石頭被火融化後像水一樣流出，彷彿一條火河，所到之處全被燒毀。",
+        "source": "〈環球遊記〉，《臺灣民報》第 296 號（日期、版次待查核）",
+        "status": "unverified"
+      },
+      {
+        "label": "原文",
+        "text": "世人冒險逐利之心，到處多有。",
+        "plain": "明知火山隨時會噴發，人們還是在山腳種葡萄果樹維生。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "當其流出之時，完全像一條火河，其所經之處，無不焚毀。",
+    "context": "",
+    "analysis": "他看的不只是火山，還有住在火山下的人。",
+    "images": [],
+    "newspaper": [
+      {
+        "file": "",
+        "caption": "維蘇威火山一回",
+        "source": "《臺灣民報》第 296 號（待補截圖）"
+      }
+    ],
+    "modern": {
+      "file": "",
+      "caption": "今日龐貝古城遺址（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Pompeii+Archaeological+Park",
+    "maps_label": "在 Google 地圖查看今日龐貝古城",
+    "notes": "",
+    "label_dir": "bottom"
+  },
+  {
+    "id": "florence",
+    "name_zh": "佛羅倫斯",
+    "name_period": "",
+    "name_en": "Florence",
+    "type": "city",
+    "country": "義大利",
+    "lat": 43.77,
+    "lng": 11.26,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "日期待查核",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "venice",
+    "name_zh": "威尼斯",
+    "name_period": "",
+    "name_en": "Venice",
+    "type": "city",
+    "country": "義大利",
+    "lat": 45.44,
+    "lng": 12.32,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "日期待查核",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "milan",
+    "name_zh": "米蘭",
+    "name_period": "",
+    "name_en": "Milan",
+    "type": "city",
+    "country": "義大利",
+    "lat": 45.46,
+    "lng": 9.19,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "日期待查核",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "bern",
+    "name_zh": "伯恩",
+    "name_period": "百倫",
+    "name_en": "Bern",
+    "type": "city",
+    "country": "瑞士",
+    "lat": 46.95,
+    "lng": 7.45,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1928 年 1 月 14 日",
+    "summary": "1928 年 1 月 14 日，林獻堂從義大利抵達瑞士首都伯恩。遊記引一位學者的話，以「歐洲之遊戲場」形容瑞士，並分節記下百倫、阿爾卑斯山與日內瓦。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "蓋因從來莫不知道阿爾卑斯為冰天雪地之所，其寒冷是無人能忍耐的，豈知此冰天雪地之空氣，清潔乾燥雖冷，却是極容易忍耐的。",
+        "plain": "大家都以為阿爾卑斯山冷到沒人受得了，親身經歷才發現乾冷的空氣其實很容易適應。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      },
+      {
+        "label": "原文",
+        "text": "究不如佳麗山水之引遊人，使其金錢如水，不絕流進於國中也。",
+        "plain": "農人、工人再勤勞，賺的都比不上美麗山水吸引遊客，讓錢像水一樣不斷流進國內。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "究不如佳麗山水之引遊人，使其金錢如水，不絕流進於國中也。",
+    "context": "",
+    "analysis": "夏天避暑登山、冬天滑雪療養，瑞士一年四季都有遊客。他自己是觀光客，也同時在觀察一個國家怎麼靠觀光立國。",
+    "images": [],
+    "newspaper": [],
+    "modern": {
+      "file": "",
+      "caption": "今日伯恩舊城（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Bern+Old+City",
+    "maps_label": "在 Google 地圖查看今日伯恩",
+    "notes": "1 月 19 日回到巴黎。"
+  },
+  {
+    "id": "geneva",
+    "name_zh": "日內瓦",
+    "name_period": "",
+    "name_en": "Geneva",
+    "type": "city",
+    "country": "瑞士",
+    "lat": 46.2,
+    "lng": 6.14,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 1 月（日期待查核）",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "spain",
+    "name_zh": "西班牙",
+    "name_period": "西班牙",
+    "name_en": "Spain",
+    "type": "country",
+    "country": "西班牙",
+    "lat": 40.4,
+    "lng": -3.7,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1928 年 2 月 18 日至 27 日",
+    "summary": "研究提到巴塞隆納、聖塞巴斯提安、馬德里，各城日期待查核。",
+    "notes": "國家層級節點。"
+  },
+  {
+    "id": "manchester",
+    "name_zh": "曼徹斯特",
+    "name_period": "",
+    "name_en": "Manchester",
+    "type": "city",
+    "country": "英國",
+    "lat": 53.48,
+    "lng": -2.24,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1927 年夏秋（日期待查核）",
+    "summary": "〈環球遊記（十八）〉記曼徹斯特旅館趣事。",
+    "notes": ""
+  },
+  {
+    "id": "edinburgh",
+    "name_zh": "愛丁堡",
+    "name_period": "",
+    "name_en": "Edinburgh",
+    "type": "city",
+    "country": "英國",
+    "lat": 55.95,
+    "lng": -3.19,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "日期待查核",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "newyork",
+    "name_zh": "紐約",
+    "name_period": "紐約",
+    "name_en": "New York",
+    "type": "city",
+    "country": "美國",
+    "lat": 40.71,
+    "lng": -74.01,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1928 年 3 月 20 日",
+    "summary": "3 月 14 日與次子猶龍自法國搭船赴美（船名研究記為 Achitania，應即 Aquitania 號，待查核），長子攀龍返回英國。",
+    "notes": "",
+    "label_world": true
+  },
+  {
+    "id": "washington",
+    "name_zh": "華盛頓",
+    "name_period": "",
+    "name_en": "Washington, D.C.",
+    "type": "city",
+    "country": "美國",
+    "lat": 38.9,
+    "lng": -77.04,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1928 年 4 月 10 日自紐約前往",
+    "summary": "參觀國會與白宮，拿白宮對照臺灣總督府，羨慕美國的平民政治（線索：《臺灣新民報》第 360、361 號，待查核）。",
+    "notes": ""
+  },
+  {
+    "id": "philadelphia",
+    "name_zh": "費城",
+    "name_period": "費府",
+    "name_en": "Philadelphia",
+    "type": "city",
+    "country": "美國",
+    "lat": 39.95,
+    "lng": -75.17,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 4 月（日期待查核）",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "boston",
+    "name_zh": "波士頓",
+    "name_period": "",
+    "name_en": "Boston",
+    "type": "city",
+    "country": "美國",
+    "lat": 42.36,
+    "lng": -71.06,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 4 月（日期待查核）",
+    "summary": "以梁啟超《新大陸遊記》當導覽。",
+    "notes": ""
+  },
+  {
+    "id": "niagara",
+    "name_zh": "尼加拉瀑布",
+    "name_period": "耐亞嘎拉瀑布",
+    "name_en": "Niagara Falls",
+    "type": "sight",
+    "country": "美國",
+    "lat": 43.08,
+    "lng": -79.07,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 4 月（日期待查核）",
+    "summary": "「因耐亞嘎拉河之河道有高低，年堙月久，河水衝為深潭，而遂成此大瀑布。」（《臺灣新民報》第 371 號，待查核）",
+    "notes": ""
+  },
+  {
+    "id": "chicago",
+    "name_zh": "芝加哥",
+    "name_period": "芝加高",
+    "name_en": "Chicago",
+    "type": "city",
+    "country": "美國",
+    "lat": 41.88,
+    "lng": -87.63,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 4 月（日期待查核）",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "grandcanyon",
+    "name_zh": "大峽谷",
+    "name_period": "大峽谷",
+    "name_en": "Grand Canyon",
+    "type": "sight",
+    "country": "美國",
+    "lat": 36.06,
+    "lng": -112.14,
+    "has_panel": true,
+    "verification_status": "partial",
+    "date_label": "1928 年 4–5 月（日期待查核）",
+    "summary": "橫越美國往西途中，林獻堂來到大峽谷，用一句話形容眼前的景色。這一路上他也第一次搭乘飛機。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "真為世界奇觀。",
+        "plain": "真是世界奇觀。",
+        "source": "《環球遊記》（刊載期號待查核）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "真為世界奇觀。",
+    "context": "大峽谷是景點，不是城市。",
+    "analysis": "",
+    "images": [],
+    "newspaper": [],
+    "modern": {
+      "file": "",
+      "caption": "今日大峽谷（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Grand+Canyon+National+Park",
+    "maps_label": "在 Google 地圖查看今日大峽谷",
+    "notes": "美國境內各城市的先後順序待查核。"
+  },
+  {
+    "id": "losangeles",
+    "name_zh": "洛杉磯",
+    "name_period": "",
+    "name_en": "Los Angeles",
+    "type": "city",
+    "country": "美國",
+    "lat": 34.05,
+    "lng": -118.24,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1928 年 4–5 月（日期待查核）",
+    "summary": "",
+    "notes": ""
+  },
+  {
+    "id": "sanfrancisco",
+    "name_zh": "舊金山",
+    "name_period": "舊金山",
+    "name_en": "San Francisco",
+    "type": "city",
+    "country": "美國",
+    "lat": 37.77,
+    "lng": -122.42,
+    "has_panel": true,
+    "verification_status": "confirmed",
+    "date_label": "1928 年 5 月 2 日抵達，5 月 9 日啟航",
+    "summary": "美國之行約五十天後，1928 年 5 月 9 日，林獻堂和次子猶龍在舊金山登上天洋丸，準備橫渡太平洋回東方。船要開時，船上奏樂，岸上送行的人唱歌相和。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "雖欣喜旅行無恙，從此可以直抵故鄉，然猶不免尚有戀戀之意，遙望岸上樓臺，至於不見而後已。",
+        "plain": "很高興旅途平安、終於可以回家了，卻還是捨不得，一直望著岸上的樓房，直到看不見為止。",
+        "source": "〈環球遊記（一五〇）太平洋舟中（上）〉，《臺灣新民報》第 382 號，1931 年 9 月 19 日，第 5 版（待原件核對）",
+        "status": "unverified"
+      }
+    ],
+    "featured_quote": "遙望岸上樓臺，至於不見而後已。",
+    "context": "",
+    "analysis": "一年前離開臺灣時不捨，一年後離開世界時，也不捨。",
+    "images": [],
+    "newspaper": [
+      {
+        "file": "",
+        "caption": "〈環球遊記（一五〇）太平洋舟中（上）〉",
+        "source": "《臺灣新民報》第 382 號，1931-09-19，第 5 版（待補截圖）"
+      }
+    ],
+    "modern": {
+      "file": "",
+      "caption": "今日舊金山港灣（待補）",
+      "source": ""
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=San+Francisco+Ferry+Building",
+    "maps_label": "在 Google 地圖查看今日舊金山港灣",
+    "notes": "",
+    "label_world": true,
+    "label_dir": "left"
+  },
+  {
+    "id": "honolulu",
+    "name_zh": "檀香山",
+    "name_period": "檀香山",
+    "name_en": "Honolulu",
+    "type": "city",
+    "country": "美屬夏威夷",
+    "lat": 21.31,
+    "lng": -157.86,
+    "has_panel": false,
+    "verification_status": "confirmed",
+    "date_label": "1928 年 5 月 15 日",
+    "summary": "途中上岸，遊覽水族館與博物館。5 月 19 日越過換日線，他寫下時間「周而復始，如環之無端」。",
+    "notes": ""
+  },
+  {
+    "id": "yokohama",
+    "name_zh": "橫濱",
+    "name_period": "橫濱",
+    "name_en": "Yokohama",
+    "type": "city",
+    "country": "日本",
+    "lat": 35.44,
+    "lng": 139.64,
+    "has_panel": true,
+    "verification_status": "partial",
+    "date_label": "1928 年 5 月 25 日（一說 24 日）",
+    "summary": "5 月 25 日清晨，天洋丸抵達橫濱，連載四年多、共 152 回的〈環球遊記〉在這裡畫下句點。全程約 378 天（以 5 月 25 日計）。林獻堂之後在日本停留，同年 11 月才返抵臺灣。",
+    "quotes": [
+      {
+        "label": "原文",
+        "text": "雖未抵故鄉，而環球遊記即於此告終焉。",
+        "plain": "雖然還沒回到故鄉，環球遊記就在這裡結束了。",
+        "source": "〈環球遊記（一五二）〉，《臺灣新民報》第 384 號，1931 年 10 月 3 日，第 11 版（待原件核對）",
+        "status": "unverified"
+      }
+    ],
+    "context": "",
+    "analysis": "旅程在這裡結束，而他帶回臺灣的，是一整個世界。",
+    "images": [],
+    "newspaper": [
+      {
+        "file": "",
+        "caption": "〈環球遊記〉最後一回",
+        "source": "《臺灣新民報》第 384 號，1931-10-03（待補截圖）"
+      }
+    ],
+    "modern": null,
+    "maps_url": "",
+    "maps_label": "",
+    "notes": "抵達日：許雪姬與陳岫傑的研究中都同時出現 5/24 與 5/25 兩種寫法。",
+    "label_world": true
+  }
+]

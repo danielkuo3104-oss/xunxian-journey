@@ -1,0 +1,53 @@
+{
+  "title": "獻在去哪",
+  "subtitle": "你的世界座標",
+  "intro": "回答三個問題，找出百年前林獻堂走過、與你的旅行想像共鳴的城市。",
+  "result_title": "與你共鳴的城市",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "百年前的船票在你手上，你最想先看什麼？",
+      "options": [
+        { "text": "古老的文明與歷史", "next": "q2_history" },
+        { "text": "壯闊的山水與自然奇景", "next": "q2_nature" },
+        { "text": "熱鬧的現代都市", "next": "q2_city" }
+      ]
+    },
+    {
+      "id": "q2_history",
+      "text": "走進歷史，你想站在哪裡？",
+      "options": [
+        { "text": "站在千年遺跡前", "candidates": ["cairo", "rome", "naples"], "reason": "你被千年文明吸引" },
+        { "text": "走進博物館和議會", "candidates": ["london", "paris"], "reason": "你想在博物館與議會裡認識一個國家" }
+      ]
+    },
+    {
+      "id": "q2_nature",
+      "text": "哪一種風景最讓你心動？",
+      "options": [
+        { "text": "在雪山呼吸冷冽的空氣", "candidates": ["bern"], "reason": "你嚮往清冽的高山" },
+        { "text": "看大地被切開的峽谷", "candidates": ["grandcanyon"], "reason": "你想親眼看見大地的奇觀" },
+        { "text": "看火山與海灣", "candidates": ["naples"], "reason": "你想站在火山腳下看海" }
+      ]
+    },
+    {
+      "id": "q2_city",
+      "text": "在大城市裡，你會怎麼度過一天？",
+      "options": [
+        { "text": "搭地下鐵、去議會聽辯論", "candidates": ["london"], "reason": "你喜歡看城市怎麼運作" },
+        { "text": "在街頭和劇院感受藝術", "candidates": ["paris"], "reason": "你想在街頭與劇院感受藝術" },
+        { "text": "在港口看船出發", "candidates": ["sanfrancisco"], "reason": "你喜歡港口與啟程的心情" }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "旅行結束的那一天，你會？",
+      "options": [
+        { "text": "捨不得離開，一直回頭看", "trait": "惜別的旅人", "trait_note": "就像林獻堂在舊金山「遙望岸上樓臺，至於不見而後已」。" },
+        { "text": "已經在想下一站", "trait": "不停移動的旅人", "trait_note": "就像林獻堂一年走過亞、非、歐、美四大洲。" },
+        { "text": "把見聞寫下來寄回家", "trait": "書寫的旅人", "trait_note": "就像林獻堂把見聞寫成〈環球遊記〉，在報上連載 152 回。" }
+      ]
+    }
+  ],
+  "flow": ["q1", "q2", "q3"]
+}
