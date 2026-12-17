@@ -86,7 +86,14 @@
       </div>
     </div>
 
-    <footer class="credits" data-text="credits"></footer>
+    <div id="about" class="quiz about" hidden role="dialog" aria-modal="true" aria-label="關於我們">
+      <div class="quiz__card">
+        <button class="quiz__close" type="button" aria-label="關閉">×</button>
+        <div class="quiz__body"></div>
+      </div>
+    </div>
+
+    <footer class="credits"><span data-text="credits"></span> <a href="#about" class="about-link" data-open-about>關於我們</a><span class="credits__copy"></span></footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

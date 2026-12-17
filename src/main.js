@@ -5,6 +5,7 @@ import { Panel } from "./panel.js";
 import { Quiz } from "./quiz.js";
 import { Timeline } from "./timeline.js";
 import { NameGame } from "./game.js";
+import { setupAbout } from "./about.js";
 import { runOpening } from "./opening.js";
 import { toast, isMobile } from "./util.js";
 
@@ -19,6 +20,11 @@ async function init() {
     const v = site[el.dataset.text];
     if (v) el.textContent = v;
   });
+
+  // 關於我們（頁尾與地圖右下角的小連結）
+  setupAbout(document.getElementById("about"), site.about);
+  const copy = (site.about?.copyright || "").split("。")[0];
+  if (copy) document.querySelector(".credits__copy").textContent = `　${copy}`;
 
   const introCard = document.querySelector(".intro-card");
   if (isMobile()) introCard.classList.add("is-collapsed");

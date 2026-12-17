@@ -508,3 +508,20 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
 .map-caption__place.is-minor .pl-name { font-size: 1.5rem; }
 .map-caption__place.is-minor.is-fresh { animation-duration: 260ms; }
 @media (max-width: 720px) { .map-caption__place.is-minor .pl-name { font-size: 1.15rem; } }
+
+/* ---------- 關於我們 ---------- */
+.about-link, .leaflet-control-attribution a[data-open-about] { color: var(--c-muted); text-decoration: underline; text-underline-offset: 2px; }
+.about-link:hover, .leaflet-control-attribution a[data-open-about]:hover { color: var(--c-accent-dark); }
+.credits__copy { color: var(--c-muted); }
+.about .quiz__card { width: min(520px, 100%); }
+.ab-sec { margin-top: var(--space-3); }
+.ab-sec h3 { font-family: var(--f-serif); font-size: 1rem; margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--c-ink); letter-spacing: 0.1em; }
+.ab-sec p { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.8; }
+.ab-course { font-family: var(--f-serif); font-weight: 700; font-size: 1.05rem !important; }
+.ab-muted { color: var(--c-muted); font-size: 0.82rem !important; }
+.ab-members { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.ab-members li { background: var(--c-surface); border-left: 3px solid var(--c-accent); padding: 6px 10px; display: flex; flex-direction: column; }
+.ab-members strong { font-family: var(--f-serif); }
+.ab-members span { font-size: 0.75rem; color: var(--c-muted); }
+.ab-sources { margin: 0; padding-left: 1.2em; font-size: 0.82rem; line-height: 1.7; }
+.ab-copy { margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px dashed var(--c-line); font-size: 0.74rem; color: var(--c-muted); line-height: 1.7; }

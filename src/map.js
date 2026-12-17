@@ -95,7 +95,7 @@ export class TravelMap {
       worldCopyJump: false,
     });
     this.map.attributionControl.setPrefix(false);
-    this.map.attributionControl.addAttribution("地圖：Natural Earth");
+    this.map.attributionControl.addAttribution('地圖：Natural Earth｜<a href="#about" data-open-about>關於我們</a>｜© 2026');
     this.map.zoomControl.setPosition("topleft");
     this.addHomeControl();
 
