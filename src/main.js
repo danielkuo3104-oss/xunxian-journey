@@ -127,6 +127,20 @@ async function init() {
   });
   btnTimeline.addEventListener("click", () => timeline.toggle());
 
+  // 播放速度：1× ⇄ 2×（網址 ?speed= 指定的速度當作起始值）
+  const btnSpeed = document.getElementById("btn-speed");
+  const syncSpeed = () => {
+    const fast = map.speed >= 2;
+    btnSpeed.textContent = fast ? "2×" : "1×";
+    btnSpeed.classList.toggle("is-on", fast);
+    btnSpeed.setAttribute("aria-label", fast ? "播放速度：二倍速，按一下切換為一倍速" : "播放速度：一倍速，按一下切換為二倍速");
+  };
+  btnSpeed.addEventListener("click", () => {
+    map.setSpeed(map.speed >= 2 ? 1 : 2);
+    syncSpeed();
+  });
+  syncSpeed();
+
   btnPlay.addEventListener("click", () => {
     if (map.playing && !map.paused) map.pause();
     else if (map.playing && map.paused) map.resume();

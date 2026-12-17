@@ -7,20 +7,12 @@ export function setupAbout(root, about) {
   body.innerHTML = `
     <p class="q-kicker">尋獻之旅</p>
     <h2 class="q-title">${esc(about.title)}</h2>
-    <section class="ab-sec">
-      <h3>${esc(about.course_label)}</h3>
-      <p class="ab-course">${esc(about.course)}</p>
-      ${about.course_info ? `<p class="ab-muted">${esc(about.course_info)}</p>` : ""}
-      <p>${esc(about.intro)}</p>
-    </section>
-    <section class="ab-sec">
-      <h3>${esc(about.members_label)}</h3>
-      <ul class="ab-members">${(about.members || []).map((m) => `<li><strong>${esc(m.name)}</strong>${m.role ? `<span>${esc(m.role)}</span>` : ""}</li>`).join("")}</ul>
-    </section>
-    <section class="ab-sec">
-      <h3>${esc(about.sources_label)}</h3>
-      <ul class="ab-sources">${(about.sources || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-    </section>
+    <p class="ab-intro">${esc(about.intro)}</p>
+    ${
+      (about.sources || []).length
+        ? `<section class="ab-sec"><h3>${esc(about.sources_label || "資料來源")}</h3><ul class="ab-sources">${about.sources.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>`
+        : ""
+    }
     <p class="ab-copy">${esc(about.copyright)}</p>`;
   let last;
   const open = () => {

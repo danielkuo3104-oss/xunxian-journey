@@ -525,3 +525,10 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
 .ab-members span { font-size: 0.75rem; color: var(--c-muted); }
 .ab-sources { margin: 0; padding-left: 1.2em; font-size: 0.82rem; line-height: 1.7; }
 .ab-copy { margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px dashed var(--c-line); font-size: 0.74rem; color: var(--c-muted); line-height: 1.7; }
+.ab-intro { margin: var(--space-3) 0 0; line-height: 1.9; }
+.brand__about { font-size: 0.78rem; color: #cfc6b8; text-decoration: none; border: 1px solid rgba(207, 198, 184, 0.45); border-radius: 10px; padding: 1px 10px; letter-spacing: 0.06em; align-self: center; }
+.brand__about:hover { color: #fff; border-color: #fff; }
+.btn--speed { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.btn--speed.is-on { background: var(--c-ink); color: var(--c-bg); border-color: var(--c-ink); }
+@media (max-width: 720px) { .brand__about { font-size: 0.72rem; padding: 0 8px; } }
+@media (max-width: 720px) { .player { gap: 6px; } .player .btn--small { padding: 4px 8px; font-size: 0.85rem; } }

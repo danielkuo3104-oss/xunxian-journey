@@ -298,7 +298,8 @@ export class TravelMap {
 
   /** 以 requestAnimationFrame 逐格畫線，暫停時時間不前進 */
   animateSegment(seg, line, dot, run) {
-    const dur = this.segDuration(seg);
+    // 用「一倍速」的時間計算，每格依目前倍速前進，播放中切換倍速可立即生效
+    const dur = this.segDuration(seg) * this.speed;
     return new Promise((resolve) => {
       let elapsed = 0;
       let last = performance.now();
@@ -306,7 +307,7 @@ export class TravelMap {
         if (run !== this.runId) return resolve(false);
         const dt = now - last;
         last = now;
-        if (!this.paused) elapsed += dt;
+        if (!this.paused) elapsed += dt * this.speed;
         const f = easeInOut(Math.min(1, elapsed / dur));
         const pts = this.pointsUntil(seg, f);
         line.setLatLngs(pts);
@@ -477,14 +478,18 @@ export class TravelMap {
   }
 
   async wait(ms, run) {
-    let left = ms / this.speed;
+    let left = ms;
     while (left > 0) {
       if (run !== this.runId) return false;
-      const step = Math.min(50, left);
+      const step = Math.min(50, left / this.speed);
       await sleep(step);
-      if (!this.paused) left -= step;
+      if (!this.paused) left -= step * this.speed;
     }
     return run === this.runId;
+  }
+
+  setSpeed(v) {
+    this.speed = Math.min(4, Math.max(0.25, v));
   }
 
   /** 時間軸滑鼠移到某站時，讓地圖上的點閃一下 */
