@@ -280,3 +280,18 @@ button { font: inherit; cursor: pointer; }
   .map-caption { top: var(--space-2); min-width: 0; width: 90%; }
   .pl-name { font-size: 1.4rem; }
 }
+
+/* 鏡頭移動時先隱藏精細海岸線，只顯示即時重繪的粗略陸地 */
+.leaflet-landDetail-pane { transition: opacity 250ms ease; }
+.leaflet-landDetail-pane.is-moving { opacity: 0; transition: none; }
+
+/* 播放中：簡介卡縮成播放列，不擋住航線 */
+body.is-playing .intro-card { width: auto; padding: 8px 14px; }
+body.is-playing .intro-card__slogan,
+body.is-playing .intro-card__text,
+body.is-playing .intro-card__notice,
+body.is-playing .legend { display: none; }
+
+/* 面板關閉時不顯示陰影，避免畫面右緣出現暗條 */
+.panel:not(.is-open) { box-shadow: none; visibility: hidden; transition: transform var(--t-panel) var(--ease), visibility 0s linear var(--t-panel); }
+.panel.is-open { visibility: visible; transition: transform var(--t-panel) var(--ease); }

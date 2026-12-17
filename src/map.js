@@ -79,7 +79,6 @@ export class TravelMap {
       zoomSnap: 0.25,
       minZoom: 1.25,
       maxZoom: 8,
-      preferCanvas: true,
       zoomControl: true,
       attributionControl: true,
       worldCopyJump: false,
@@ -100,15 +99,46 @@ export class TravelMap {
     syncZoom();
   }
 
+  /**
+   * 陸地分兩層：
+   * - 粗略層（1:110m）：鏡頭飛行時每一格即時重繪，畫面不會出現空白
+   * - 精細層（1:50m）：鏡頭停下來後才顯示
+   */
   drawLand(land) {
-    const style = { color: COLOR.coast, weight: 0.6, fillColor: COLOR.land, fillOpacity: 1, interactive: false };
-    // 畫三份世界，讓跨太平洋的路線兩端都有陸地
-    for (const shift of [-360, 0, 360]) {
-      L.geoJSON(land, {
-        style,
-        coordsToLatLng: (c) => L.latLng(c[1], c[0] + shift),
-      }).addTo(this.map);
-    }
+    const map = this.map;
+    map.createPane("landCoarse").style.zIndex = 200;
+    map.createPane("landDetail").style.zIndex = 210;
+    this.coarseRenderer = L.canvas({ pane: "landCoarse", padding: 0.4 });
+    this.detailRenderer = L.canvas({ pane: "landDetail", padding: 0.4 });
+    this.routeRenderer = L.canvas({ padding: 0.4 });
+
+    const add = (data, renderer, weight) => {
+      const style = { color: COLOR.coast, weight, fillColor: COLOR.land, fillOpacity: 1, interactive: false, renderer };
+      // 第二份世界（往西移 360 度）只需要東亞與太平洋一帶，給橫濱那一端使用
+      for (const shift of [0, -360]) {
+        L.geoJSON(data, {
+          style,
+          filter: (f) => shift === 0 || f.geometry.coordinates[0].some(([x]) => x > 60),
+          coordsToLatLng: (c) => L.latLng(c[1], c[0] + shift),
+        }).addTo(map);
+      }
+    };
+    add(land.coarse, this.coarseRenderer, 0.5);
+    add(land.detail, this.detailRenderer, 0.6);
+
+    const detailPane = map.getPane("landDetail");
+    let raf = 0;
+    const redraw = () => {
+      raf = 0;
+      if (map._animatingZoom) return;
+      this.coarseRenderer._reset();
+      this.routeRenderer._reset();
+    };
+    map.on("movestart zoomstart", () => detailPane.classList.add("is-moving"));
+    map.on("move", () => {
+      if (!raf) raf = requestAnimationFrame(redraw);
+    });
+    map.on("moveend", () => detailPane.classList.remove("is-moving"));
   }
 
   computePositions() {
@@ -224,9 +254,10 @@ export class TravelMap {
   }
 
   lineStyle(verified) {
+    const renderer = this.routeRenderer;
     return verified
-      ? { color: COLOR.route, weight: 2.6, opacity: 0.95, lineCap: "round" }
-      : { color: COLOR.dashed, weight: 2.2, opacity: 0.95, dashArray: "6 7", lineCap: "round" };
+      ? { color: COLOR.route, weight: 2.6, opacity: 0.95, lineCap: "round", renderer }
+      : { color: COLOR.dashed, weight: 2.2, opacity: 0.95, dashArray: "6 7", lineCap: "round", renderer };
   }
 
   drawMarkers() {
@@ -295,6 +326,12 @@ export class TravelMap {
           ],
       { animate, duration: 1, paddingTopLeft: [20, 30], paddingBottomRight: mobile ? [10, 110] : [20, 300] }
     );
+  }
+
+  /** 播放時鏡頭留白：上方留給字卡，左下留給縮小後的播放列 */
+  framePadding() {
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    return mobile ? { paddingTopLeft: [20, 120], paddingBottomRight: [20, 90] } : { paddingTopLeft: [60, 150], paddingBottomRight: [60, 90] };
   }
 
   /** 飛到地點，並避開地點面板（桌機在右、手機在下） */
@@ -371,12 +408,12 @@ export class TravelMap {
         const b = this.route.phases[phase];
         if (b) {
           this.onStatus({ state: "playing", phase: b });
-          this.map.flyToBounds(b.bounds, { duration: 1.6 / this.speed, easeLinearity: 0.2, padding: [40, 40] });
+          this.map.flyToBounds(b.bounds, { duration: 1.6 / this.speed, easeLinearity: 0.2, ...this.framePadding() });
           if (!(await this.wait(1750, run))) return;
         }
       }
       if (st.camera) {
-        this.map.flyToBounds(st.camera.bounds, { duration: 1.4 / this.speed, easeLinearity: 0.2, padding: [60, 60] });
+        this.map.flyToBounds(st.camera.bounds, { duration: 1.4 / this.speed, easeLinearity: 0.2, ...this.framePadding() });
         if (!(await this.wait(1500, run))) return;
       }
       if (st.note) this.onStatus({ state: "playing", note: st.note });
