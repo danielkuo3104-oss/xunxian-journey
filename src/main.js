@@ -105,7 +105,7 @@ async function init() {
     const pool = places.filter((p) => p.has_panel && p.id !== lastDepart);
     const p = pool[Math.floor(Math.random() * pool.length)];
     lastDepart = p.id;
-    map.pause();
+    map.finish();
     map.flyToPlace(p.id);
     if (!isMobile()) toast(`${site.depart_toast}${p.name_zh}`);
     setTimeout(() => openPlace(p, { banner: `${site.depart_label}・今天跟著林獻堂來到${p.name_zh}` }), 600);
@@ -116,13 +116,13 @@ async function init() {
     quiz,
     byId,
     onGoPlace: (p) => {
-      map.pause();
+      map.finish();
       map.flyToPlace(p.id);
       setTimeout(() => openPlace(p), 600);
     },
   });
   document.getElementById("btn-quiz").addEventListener("click", () => {
-    map.pause();
+    map.finish();
     q.open();
   });
 

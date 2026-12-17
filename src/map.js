@@ -131,8 +131,8 @@ export class TravelMap {
     const redraw = () => {
       raf = 0;
       if (map._animatingZoom) return;
-      this.coarseRenderer._reset();
-      this.routeRenderer._reset();
+      // 畫布尚未加入地圖（例如還沒畫任何航線）時跳過
+      for (const r of [this.coarseRenderer, this.routeRenderer]) if (r._map) r._reset();
     };
     map.on("movestart zoomstart", () => detailPane.classList.add("is-moving"));
     map.on("move", () => {
@@ -282,7 +282,7 @@ export class TravelMap {
         className: `mk-label${full && !p.label_world ? " mk-label--minor" : ""}`,
       });
       m.on("click", () => {
-        this.pause();
+        this.finish();
         this.onSelect(p);
       });
       this.markers[p.id] = m;
@@ -351,6 +351,16 @@ export class TravelMap {
     for (const seg of this.segments) L.polyline(seg.pts, this.lineStyle(seg.stop.verified)).addTo(this.routeLayer);
     for (const pts of this.afterPos) L.polyline(arc(pts[0], pts[1], 0.1), this.lineStyle(false)).addTo(this.routeLayer);
     this.lightAll(true);
+  }
+
+  /** 使用者開始自行探索時：結束播放並顯示完整路線，避免畫面停在半條航線 */
+  finish() {
+    if (!this.playing) return;
+    this.runId++;
+    this.playing = false;
+    this.paused = false;
+    this.drawFull();
+    this.onStatus({ state: "done" });
   }
 
   pause() {
