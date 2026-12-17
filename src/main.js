@@ -9,7 +9,7 @@ import { toast, isMobile } from "./util.js";
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
 
 async function init() {
-  const [site, places, route, quiz, landDetail, landCoarse] = await Promise.all([load("site"), load("places"), load("route"), load("quiz"), load("land"), load("land-coarse")]);
+  const [site, places, route, quiz, land] = await Promise.all([load("site"), load("places"), load("route"), load("quiz"), load("land")]);
   const byId = Object.fromEntries(places.map((p) => [p.id, p]));
 
   // 文字內容由 site.json 提供
@@ -49,7 +49,7 @@ async function init() {
   map = new TravelMap(document.getElementById("map"), {
     places,
     route,
-    land: { detail: landDetail, coarse: landCoarse },
+    land,
     onSelect: (p) => openPlace(p),
     onStatus: (s) => {
       document.body.classList.toggle("is-playing", s.state === "playing" || s.state === "paused");

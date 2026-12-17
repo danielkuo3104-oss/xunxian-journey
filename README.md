@@ -48,5 +48,5 @@ npm run build    # 輸出到 dist/，可整包複製當離線備援
 
 ## 資料來源
 
-- 地圖：Natural Earth（公有領域），經 world-atlas 轉換；`node scripts/build-land.cjs` 可重新產生 1:50m（靜止時）與 1:110m（鏡頭移動時）兩份陸地資料。
+- 地圖：Natural Earth（公有領域），經 world-atlas 轉換；`node scripts/build-land.cjs` 可重新產生陸地資料（1:110m 簡化海岸線）。
 - 史料內容整理自本組報告、講稿，以及許雪姬、陳岫傑等研究；標示「待查核」者尚未回到原件確認。

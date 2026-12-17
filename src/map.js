@@ -99,46 +99,33 @@ export class TravelMap {
     syncZoom();
   }
 
-  /**
-   * 陸地分兩層：
-   * - 粗略層（1:110m）：鏡頭飛行時每一格即時重繪，畫面不會出現空白
-   * - 精細層（1:50m）：鏡頭停下來後才顯示
-   */
+  /** 陸地使用簡化海岸線（1:110m），鏡頭飛行時每一格即時重繪，畫面不會出現空白 */
   drawLand(land) {
     const map = this.map;
-    map.createPane("landCoarse").style.zIndex = 200;
-    map.createPane("landDetail").style.zIndex = 210;
-    this.coarseRenderer = L.canvas({ pane: "landCoarse", padding: 0.4 });
-    this.detailRenderer = L.canvas({ pane: "landDetail", padding: 0.4 });
+    map.createPane("land").style.zIndex = 200;
+    this.landRenderer = L.canvas({ pane: "land", padding: 0.4 });
     this.routeRenderer = L.canvas({ padding: 0.4 });
 
-    const add = (data, renderer, weight) => {
-      const style = { color: COLOR.coast, weight, fillColor: COLOR.land, fillOpacity: 1, interactive: false, renderer };
-      // 第二份世界（往西移 360 度）只需要東亞與太平洋一帶，給橫濱那一端使用
-      for (const shift of [0, -360]) {
-        L.geoJSON(data, {
-          style,
-          filter: (f) => shift === 0 || f.geometry.coordinates[0].some(([x]) => x > 60),
-          coordsToLatLng: (c) => L.latLng(c[1], c[0] + shift),
-        }).addTo(map);
-      }
-    };
-    add(land.coarse, this.coarseRenderer, 0.5);
-    add(land.detail, this.detailRenderer, 0.6);
+    const style = { color: COLOR.coast, weight: 0.6, fillColor: COLOR.land, fillOpacity: 1, interactive: false, renderer: this.landRenderer };
+    // 第二份世界（往西移 360 度）只需要東亞與太平洋一帶，給橫濱那一端使用
+    for (const shift of [0, -360]) {
+      L.geoJSON(land, {
+        style,
+        filter: (f) => shift === 0 || f.geometry.coordinates[0].some(([x]) => x > 60),
+        coordsToLatLng: (c) => L.latLng(c[1], c[0] + shift),
+      }).addTo(map);
+    }
 
-    const detailPane = map.getPane("landDetail");
     let raf = 0;
     const redraw = () => {
       raf = 0;
       if (map._animatingZoom) return;
       // 畫布尚未加入地圖（例如還沒畫任何航線）時跳過
-      for (const r of [this.coarseRenderer, this.routeRenderer]) if (r._map) r._reset();
+      for (const r of [this.landRenderer, this.routeRenderer]) if (r._map) r._reset();
     };
-    map.on("movestart zoomstart", () => detailPane.classList.add("is-moving"));
     map.on("move", () => {
       if (!raf) raf = requestAnimationFrame(redraw);
     });
-    map.on("moveend", () => detailPane.classList.remove("is-moving"));
   }
 
   computePositions() {

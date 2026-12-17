@@ -1,6 +1,4 @@
-// 由 world-atlas（Natural Earth）產生地圖陸地資料：
-//   public/data/land.json         1:50m，靜止時顯示的精細海岸線
-//   public/data/land-coarse.json  1:110m，鏡頭移動時即時重繪用
+// 由 world-atlas（Natural Earth 1:110m，簡化海岸線）產生地圖陸地資料 public/data/land.json
 // 處理跨換日線的多邊形，並移除南極洲。執行：node scripts/build-land.cjs
 const fs = require("fs");
 const { feature } = require("topojson-client");
@@ -28,5 +26,4 @@ function build(src, dest, digits) {
   console.log(dest, "polygons:", out.length);
 }
 
-build("world-atlas/land-50m.json", "public/data/land.json", 2);
-build("world-atlas/land-110m.json", "public/data/land-coarse.json", 1);
+build("world-atlas/land-110m.json", "public/data/land.json", 1);
