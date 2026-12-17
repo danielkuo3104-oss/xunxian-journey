@@ -39,6 +39,28 @@ function arc(a, b, bend) {
   return pts;
 }
 
+/** 經過中途點的平滑曲線（Catmull-Rom） */
+function spline(points, perSeg = 14) {
+  if (points.length < 3) return points;
+  const out = [];
+  const P = [points[0], ...points, points[points.length - 1]];
+  for (let i = 1; i < P.length - 2; i++) {
+    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    for (let s = 0; s < perSeg; s++) {
+      const t = s / perSeg;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
+const dist = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * Math.cos(((a[0] + b[0]) / 2) * (Math.PI / 180)));
+const easeInOut = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
+
 export class TravelMap {
   constructor(el, { places, route, land, onSelect, onStatus }) {
     this.places = places;
@@ -50,6 +72,8 @@ export class TravelMap {
     this.playing = false;
     this.paused = false;
     this.runId = 0;
+    // 網址加 ?speed=1.5 可加快播放（課堂時間緊時使用）
+    this.speed = Math.min(4, Math.max(0.25, Number(new URLSearchParams(location.search).get("speed")) || 1));
 
     this.map = L.map(el, {
       zoomSnap: 0.25,
@@ -69,6 +93,7 @@ export class TravelMap {
     this.buildSegments();
     this.routeLayer = L.layerGroup().addTo(this.map);
     this.drawMarkers();
+    this.drawSeaLabels();
     const syncZoom = () => el.classList.toggle("is-far", this.map.getZoom() < 3);
     this.map.on("zoomend", syncZoom);
     this.fitWorld(false);
@@ -113,9 +138,89 @@ export class TravelMap {
       const stop = this.route.stops[i];
       const a = this.stopPos[i - 1];
       const b = this.stopPos[i];
-      const bend = stop.mode === "sea" ? 0.12 : 0.05;
-      this.segments.push({ stop, index: i, pts: arc(a, b, bend) });
+      let pts;
+      if (stop.via && stop.via.length) {
+        let prev = a[1];
+        const via = stop.via.map(([lat, lng]) => {
+          prev = unwrap(prev, lng);
+          return [lat, prev];
+        });
+        pts = spline([a, ...via, b]);
+      } else {
+        pts = arc(a, b, stop.mode === "sea" ? 0.12 : 0.05);
+      }
+      const cum = [0];
+      for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + dist(pts[k - 1], pts[k]));
+      this.segments.push({ stop, index: i, pts, cum, len: cum[cum.length - 1] });
     }
+  }
+
+  /** 依距離決定每段動畫時間：長途航程慢、歐洲短程快 */
+  segDuration(seg) {
+    const per = seg.stop.phase === "europe" ? 55 : 42;
+    const min = seg.stop.phase === "europe" ? 420 : 650;
+    return Math.max(min, Math.min(4200, seg.len * per)) / this.speed;
+  }
+
+  /** 取得線段上某個比例位置的點，以及到該點為止的所有點 */
+  pointsUntil(seg, frac) {
+    const target = seg.len * frac;
+    const out = [seg.pts[0]];
+    for (let k = 1; k < seg.pts.length; k++) {
+      if (seg.cum[k] <= target) out.push(seg.pts[k]);
+      else {
+        const span = seg.cum[k] - seg.cum[k - 1] || 1;
+        const r = (target - seg.cum[k - 1]) / span;
+        const a = seg.pts[k - 1];
+        const b = seg.pts[k];
+        out.push([a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]);
+        break;
+      }
+    }
+    return out;
+  }
+
+  /** 以 requestAnimationFrame 逐格畫線，暫停時時間不前進 */
+  animateSegment(seg, line, dot, run) {
+    const dur = this.segDuration(seg);
+    return new Promise((resolve) => {
+      let elapsed = 0;
+      let last = performance.now();
+      const frame = (now) => {
+        if (run !== this.runId) return resolve(false);
+        const dt = now - last;
+        last = now;
+        if (!this.paused) elapsed += dt;
+        const f = easeInOut(Math.min(1, elapsed / dur));
+        const pts = this.pointsUntil(seg, f);
+        line.setLatLngs(pts);
+        dot.setLatLng(pts[pts.length - 1]);
+        if (elapsed >= dur) return resolve(true);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  drawSeaLabels() {
+    this.labelLayer = L.layerGroup().addTo(this.map);
+    this.seaLabels = (this.route.labels || []).map((l) => {
+      const m = L.marker([l.lat, l.lng], {
+        icon: L.divIcon({ className: "sea-label", html: `<span>${l.text}</span>`, iconSize: [0, 0] }),
+        interactive: false,
+      });
+      m._minZoom = l.min_zoom || 4;
+      return m;
+    });
+    const sync = () => {
+      const z = this.map.getZoom();
+      for (const m of this.seaLabels) {
+        if (z >= m._minZoom) m.addTo(this.labelLayer);
+        else this.labelLayer.removeLayer(m);
+      }
+    };
+    this.map.on("zoomend", sync);
+    sync();
   }
 
   lineStyle(verified) {
@@ -164,8 +269,15 @@ export class TravelMap {
     for (const m of Object.values(this.markers)) m.getElement()?.querySelector(".mk")?.classList.toggle("is-lit", on);
   }
 
-  light(id) {
-    this.markers[id]?.getElement()?.querySelector(".mk")?.classList.add("is-lit");
+  light(id, pulse = false) {
+    const el = this.markers[id]?.getElement()?.querySelector(".mk");
+    if (!el) return;
+    el.classList.add("is-lit");
+    if (pulse) {
+      el.classList.remove("is-pulse");
+      void el.offsetWidth;
+      el.classList.add("is-pulse");
+    }
   }
 
   fitWorld(animate = true) {
@@ -219,7 +331,7 @@ export class TravelMap {
   }
 
   async wait(ms, run) {
-    let left = ms;
+    let left = ms / this.speed;
     while (left > 0) {
       if (run !== this.runId) return false;
       const step = Math.min(50, left);
@@ -246,10 +358,11 @@ export class TravelMap {
     }
 
     const first = this.route.stops[0];
-    this.light(first.place);
-    this.onStatus({ state: "playing", place: this.byId[first.place], date: this.byId[first.place].date_label });
+    const p0 = this.byId[first.place];
+    this.light(first.place, true);
+    this.onStatus({ state: "playing", place: p0, date: p0.date_label, caption: true });
     let phase = null;
-    const dot = L.marker(this.stopPos[0], { icon: L.divIcon({ className: "", html: '<div class="travel-dot"></div>', iconSize: [12, 12], iconAnchor: [6, 6] }), interactive: false, zIndexOffset: 1000 }).addTo(this.routeLayer);
+    const dot = L.marker(this.stopPos[0], { icon: L.divIcon({ className: "", html: '<div class="travel-dot"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, zIndexOffset: 1000 }).addTo(this.routeLayer);
 
     for (const seg of this.segments) {
       const st = seg.stop;
@@ -257,23 +370,23 @@ export class TravelMap {
         phase = st.phase;
         const b = this.route.phases[phase];
         if (b) {
-          this.map.flyToBounds(b.bounds, { duration: 0.9, padding: [30, 30] });
-          this.onStatus({ state: "playing", phaseLabel: b.label });
-          if (!(await this.wait(950, run))) return;
+          this.onStatus({ state: "playing", phase: b });
+          this.map.flyToBounds(b.bounds, { duration: 1.6, easeLinearity: 0.2, padding: [40, 40] });
+          if (!(await this.wait(1750, run))) return;
         }
       }
-      const line = L.polyline([seg.pts[0]], this.lineStyle(st.verified)).addTo(this.routeLayer);
-      const dur = st.phase === "europe" ? 380 : 620;
-      const steps = seg.pts.length;
-      for (let i = 1; i < steps; i++) {
-        if (!(await this.wait(dur / steps, run))) return;
-        line.addLatLng(seg.pts[i]);
-        dot.setLatLng(seg.pts[i]);
+      if (st.camera) {
+        this.map.flyToBounds(st.camera.bounds, { duration: 1.4, easeLinearity: 0.2, padding: [60, 60] });
+        if (!(await this.wait(1500, run))) return;
       }
+      if (st.note) this.onStatus({ state: "playing", note: st.note });
+      const line = L.polyline([seg.pts[0]], this.lineStyle(st.verified)).addTo(this.routeLayer);
+      if (!(await this.animateSegment(seg, line, dot, run))) return;
       const p = this.byId[st.place];
-      this.light(p.id);
-      this.onStatus({ state: "playing", place: p, date: st.date ? formatDate(st.date) : p.date_label, note: st.note });
-      if (!(await this.wait(st.phase === "europe" ? 160 : 260, run))) return;
+      this.light(p.id, true);
+      this.onStatus({ state: "playing", place: p, date: st.date ? formatDate(st.date) : p.date_label, caption: p.has_panel || p.label_world || st.phase !== "europe" });
+      const hold = p.has_panel ? 700 : st.phase === "europe" ? 220 : 380;
+      if (!(await this.wait(hold, run))) return;
     }
     this.routeLayer.removeLayer(dot);
     for (const pts of this.afterPos) L.polyline(arc(pts[0], pts[1], 0.1), this.lineStyle(false)).addTo(this.routeLayer);

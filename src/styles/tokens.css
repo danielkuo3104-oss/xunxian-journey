@@ -7,8 +7,8 @@
   --c-muted: #6e655b;       /* 灰褐：註釋、出處 */
   --c-accent: #d9692b;      /* 復古橘：路線、按鈕 */
   --c-accent-dark: #b4521c; /* 焦橘：hover、橘色文字 */
-  --c-sea: #e6e0d4;         /* 地圖海洋 */
-  --c-land: #f8f4ec;        /* 地圖陸地 */
+  --c-sea: #dcd6ca;         /* 地圖海洋 */
+  --c-land: #faf7f0;        /* 地圖陸地 */
   --c-coast: #8c8173;       /* 海岸線 */
   --c-line: #c9c1b4;        /* 分隔線、待查核虛線 */
   --c-opening-bg: #0e0d0b;  /* 開場底色 */

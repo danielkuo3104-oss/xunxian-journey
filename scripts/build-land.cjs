@@ -17,5 +17,8 @@ for (const f of g.features) {
     out.push(poly.map((ring) => ring.map(([x, y]) => round([wraps && x < -150 ? x + 360 : x, y]))));
   }
 }
-fs.writeFileSync("public/data/land.json", JSON.stringify({ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: out } }));
+fs.writeFileSync(
+  "public/data/land.json",
+  JSON.stringify({ type: "FeatureCollection", features: out.map((coordinates) => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates } })) })
+);
 console.log("polygons:", out.length);

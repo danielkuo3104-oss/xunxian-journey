@@ -237,3 +237,46 @@ button { font: inherit; cursor: pointer; }
 
 /* 世界視角時只顯示主要地名，避免歐洲標籤擠在一起 */
 .map.is-far .leaflet-tooltip.mk-label--minor { display: none; }
+
+/* ---------- 播放字卡 ---------- */
+.map-caption {
+  position: absolute; top: var(--space-4); left: 50%; transform: translateX(-50%);
+  z-index: 850; pointer-events: none; text-align: center;
+  opacity: 0; transition: opacity 600ms ease;
+  min-width: 260px;
+}
+.map-caption.is-on { opacity: 1; }
+.map-caption p { margin: 0; }
+.map-caption__phase { display: inline-flex; align-items: baseline; gap: 10px; background: var(--c-ink); color: var(--c-bg); padding: 4px 16px; font-family: var(--f-serif); letter-spacing: 0.16em; }
+.ph-label { font-size: 1.05rem; font-weight: 600; }
+.ph-sub { font-size: 0.78rem; color: #cfc6b8; letter-spacing: 0.06em; }
+.map-caption__place { margin-top: 8px !important; font-family: var(--f-serif); text-shadow: 0 0 6px var(--c-bg), 0 0 6px var(--c-bg), 0 0 10px var(--c-bg); }
+.pl-name { display: block; font-size: 2rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.25; }
+.pl-date { display: block; color: var(--c-accent-dark); font-size: 0.95rem; letter-spacing: 0.06em; }
+.map-caption__note { margin-top: 4px !important; font-size: 0.82rem; color: var(--c-muted); text-shadow: 0 0 6px var(--c-bg), 0 0 6px var(--c-bg); min-height: 1.4em; }
+.is-fresh { animation: capIn 700ms var(--ease); }
+@keyframes capIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* 抵達光圈 */
+.mk.is-pulse { animation: pulse 900ms ease-out; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(217, 105, 43, 0.6); }
+  100% { box-shadow: 0 0 0 16px rgba(217, 105, 43, 0); }
+}
+.travel-dot { animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(217, 105, 43, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(217, 105, 43, 0.12); }
+}
+
+/* 海域名稱 */
+.sea-label span {
+  display: inline-block; transform: translate(-50%, -50%);
+  white-space: nowrap; font-family: var(--f-serif); font-style: italic; font-size: 12px;
+  color: #7d8a91; letter-spacing: 0.2em;
+}
+
+@media (max-width: 720px) {
+  .map-caption { top: var(--space-2); min-width: 0; width: 90%; }
+  .pl-name { font-size: 1.4rem; }
+}

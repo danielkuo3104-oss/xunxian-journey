@@ -242,6 +242,21 @@
     "label_world": true
   },
   {
+    "id": "ismailia",
+    "name_zh": "伊斯梅里亞",
+    "name_period": "",
+    "name_en": "Ismailia",
+    "type": "city",
+    "country": "埃及",
+    "lat": 30.6,
+    "lng": 32.27,
+    "has_panel": false,
+    "verification_status": "partial",
+    "date_label": "1927 年 6 月（途經）",
+    "summary": "從開羅搭火車經此站，沿蘇伊士運河北上到賽德港。",
+    "notes": "依相關研究文章整理，待查核。"
+  },
+  {
     "id": "portsaid",
     "name_zh": "賽德港",
     "name_period": "波西士",

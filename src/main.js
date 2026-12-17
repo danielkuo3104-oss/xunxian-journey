@@ -24,12 +24,24 @@ async function init() {
   const status = document.getElementById("player-status");
   const btnPlay = document.getElementById("btn-play");
 
+  const caption = document.getElementById("caption");
+  const cap = {
+    phase: caption.querySelector(".map-caption__phase"),
+    phaseLabel: caption.querySelector(".ph-label"),
+    phaseSub: caption.querySelector(".ph-sub"),
+    place: caption.querySelector(".map-caption__place"),
+    name: caption.querySelector(".pl-name"),
+    date: caption.querySelector(".pl-date"),
+    note: caption.querySelector(".map-caption__note"),
+  };
+
   let map;
   const panel = new Panel(document.getElementById("panel"), {
     onClose: () => map.setActive(null),
   });
 
   const openPlace = (p, opts) => {
+    caption.classList.remove("is-on");
     map.setActive(p.id);
     panel.open(p, opts);
   };
@@ -42,13 +54,33 @@ async function init() {
     onStatus: (s) => {
       if (s.state === "playing") {
         btnPlay.textContent = "❚❚ 暫停";
-        if (s.place) status.textContent = `${s.place.name_zh}　${s.date || ""}`;
-        else if (s.phaseLabel) status.textContent = s.phaseLabel;
+        caption.classList.add("is-on");
+        if (s.phase) {
+          cap.phaseLabel.textContent = s.phase.label;
+          cap.phaseSub.textContent = s.phase.sub || "";
+          cap.phase.classList.remove("is-fresh");
+          void cap.phase.offsetWidth;
+          cap.phase.classList.add("is-fresh");
+          status.textContent = s.phase.label;
+        }
+        if (s.note) cap.note.textContent = s.note;
+        if (s.place) {
+          status.textContent = `${s.place.name_zh}　${s.date || ""}`;
+          if (s.caption) {
+            cap.name.textContent = s.place.name_zh;
+            cap.date.textContent = s.date || "";
+            cap.note.textContent = "";
+            cap.place.classList.remove("is-fresh");
+            void cap.place.offsetWidth;
+            cap.place.classList.add("is-fresh");
+          }
+        }
       } else if (s.state === "paused") {
         btnPlay.textContent = "▶ 繼續";
       } else if (s.state === "done") {
         btnPlay.textContent = "▶ 播放旅程";
         status.textContent = "旅程結束：1928 年 5 月抵達橫濱";
+        setTimeout(() => caption.classList.remove("is-on"), 2500);
       }
     },
   });
