@@ -218,9 +218,12 @@ button { font: inherit; cursor: pointer; }
 /* ---------- 手機 ---------- */
 @media (max-width: 720px) {
   .topbar { padding: var(--space-2) var(--space-3); flex-wrap: wrap; }
-  .brand__sub { display: none; }
+  .brand { gap: var(--space-2); align-items: baseline; }
+  .brand__sub { font-size: 0.82rem; letter-spacing: 0.06em; }
   .btn small { display: none; }
   .btn { padding: 6px 12px; }
+  .actions { width: 100%; }
+  .actions .btn { flex: 1 1 auto; white-space: nowrap; padding: 6px 8px; font-size: clamp(0.82rem, 3.6vw, 1rem); }
   .intro-card { left: var(--space-2); right: var(--space-2); bottom: var(--space-2); width: auto; padding: var(--space-2) var(--space-3); }
   .intro-card__slogan { font-size: 0.98rem; }
   .panel { top: auto; left: 0; width: 100%; height: 78%; border-left: 0; border-top: 3px solid var(--c-ink); transform: translateY(100%); }
