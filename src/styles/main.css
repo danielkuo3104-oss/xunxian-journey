@@ -323,7 +323,9 @@ body.is-playing .legend { display: none; }
   }
 }
 
-/* 游標停留放大區域的提示 */
-.hover-zone__hint { background: transparent; border: 0; box-shadow: none; color: var(--c-muted); font-size: 0.72rem; letter-spacing: 0.08em; padding: 0; }
-.hover-zone__hint::before { display: none; }
-.map:not(.is-far) .hover-zone__hint { display: none; }
+/* 游標停留放大區域的提示（偶爾跳出） */
+.leaflet-tooltip.hover-zone__hint { background: var(--c-ink); color: var(--c-bg); border: 0; border-radius: 3px; box-shadow: none; font-size: 0.75rem; letter-spacing: 0.06em; padding: 4px 10px; animation: hint-in 0.4s ease-out; transition: opacity 0.5s; }
+.leaflet-tooltip.hover-zone__hint::before { border-top-color: var(--c-ink); }
+.leaflet-tooltip.hover-zone__hint.is-out { opacity: 0 !important; }
+@keyframes hint-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .leaflet-tooltip.hover-zone__hint { animation: none; } }

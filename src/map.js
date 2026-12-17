@@ -114,35 +114,61 @@ export class TravelMap {
   /** 世界視角時，游標停在密集區（如歐洲）一下就自動放大；區域在 route.json 的 hover_zoom 設定 */
   setupHoverZoom(regions) {
     if (!regions.length || isMobile() || !window.matchMedia("(hover: hover)").matches) return;
-    const boxes = regions.map((r) => {
-      const b = L.latLngBounds(r.bounds);
-      const rect = L.rectangle(b, { interactive: false, renderer: this.routeRenderer, color: COLOR.coast, weight: 1, opacity: 0.6, dashArray: "4 5", fill: false })
-        .addTo(this.map);
-      L.tooltip({ permanent: true, direction: "top", className: "hover-zone__hint", offset: [0, -2] })
-        .setLatLng([b.getNorth(), b.getCenter().lng])
-        .setContent(r.hint || `游標停留放大${r.name}`)
-        .addTo(this.map);
-      const sync = () => rect.setStyle({ opacity: this.map.getZoom() < (r.max_zoom || 3) ? 0.6 : 0 });
-      this.map.on("zoomend", sync);
-      sync();
-      return { ...r, b };
-    });
+    const zones = regions.map((r) => ({ ...r, b: L.latLngBounds(r.bounds) }));
+    const far = (r) => this.map.getZoom() < (r.max_zoom || 3);
     let timer = null, target = null;
+    this.hoverZone = null; // 目前因游標停留而放大的區域
     const cancel = () => { clearTimeout(timer); timer = null; target = null; };
-    this.map.on("mousemove", (e) => {
+    const release = () => { this.hoverZone = null; };
+    // 監聽整個地圖容器（游標在地點標記上時 Leaflet 不會送出地圖的 mousemove）
+    const onMove = (ev) => {
+      const e = { latlng: this.map.mouseEventToLatLng(ev) };
       if (this.playing || !e.latlng) return cancel();
-      const hit = boxes.find((r) => this.map.getZoom() < (r.max_zoom || 3) && r.b.contains(e.latlng));
+      // 已因停留而放大：游標離開該區域就自動回到全圖
+      if (this.hoverZone) {
+        if (this.hoverZone.b.contains(e.latlng)) return cancel();
+        if (target === "out") return;
+        cancel();
+        target = "out";
+        timer = setTimeout(() => { cancel(); release(); this.fitWorld(true); }, 450);
+        return;
+      }
+      const hit = zones.find((r) => far(r) && r.b.contains(e.latlng));
       if (!hit) return cancel();
       if (target === hit) return;
       cancel();
       target = hit;
       timer = setTimeout(() => {
-        this.map.flyToBounds(hit.b, { duration: 0.9, easeLinearity: 0.25, ...this.framePadding() });
         cancel();
+        this.map.flyToBounds(hit.b, { duration: 0.9, easeLinearity: 0.25, ...this.framePadding() });
+        this.map.once("moveend", () => { this.hoverZone = hit; });
       }, hit.delay || 600);
-    });
-    this.map.on("mouseout movestart", cancel);
+    };
+    const el = this.map.getContainer();
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", cancel);
+    // 使用者自己縮放、拖曳或點地點時，就不再自動回復
+    el.addEventListener("wheel", () => { cancel(); release(); }, { passive: true });
+    el.addEventListener("mousedown", () => { cancel(); release(); });
+    this.releaseHoverZone = () => { cancel(); release(); };
+
+    // 偶爾跳出提示（只在世界視角、沒在播放時）
+    const hintZone = zones[0];
+    const tip = L.tooltip({ permanent: true, direction: "top", className: "hover-zone__hint", offset: [0, -4], interactive: false })
+      .setLatLng([hintZone.b.getNorth(), hintZone.b.getCenter().lng])
+      .setContent(hintZone.hint || `游標停留，放大${hintZone.name}`);
+    const show = () => {
+      if (this.playing || this.hoverZone || !far(hintZone) || document.querySelector(".panel.is-open")) return;
+      tip.addTo(this.map);
+      const node = tip.getElement();
+      node?.classList.remove("is-out");
+      setTimeout(() => node?.classList.add("is-out"), 3200);
+      setTimeout(() => tip.remove(), 3800);
+    };
+    setTimeout(show, 4000);
+    setInterval(show, hintZone.hint_every || 40000);
   }
+
 
   /** 「主畫面」按鈕：回到完整路線的最佳大小與位置 */
   addHomeControl() {
@@ -368,6 +394,7 @@ export class TravelMap {
   }
 
   fitWorld(animate = true) {
+    this.releaseHoverZone?.();
     const mobile = window.matchMedia("(max-width: 720px)").matches;
     // 桌機：路線放在簡介卡上方；手機：只看主要路線
     this.map.fitBounds(
@@ -392,6 +419,7 @@ export class TravelMap {
 
   /** 飛到地點，並避開地點面板（桌機在右、手機在下） */
   flyToPlace(id, zoom = 4.5) {
+    this.releaseHoverZone?.();
     const ll = L.latLng(this.pos[id]);
     const mobile = window.matchMedia("(max-width: 720px)").matches;
     const size = this.map.getSize();
