@@ -32,11 +32,19 @@ async function init() {
   const ilEl = document.querySelector(".island-link");
   if (il?.url && ilEl) {
     ilEl.innerHTML = `<span>${il.text || ""}</span><a href="${il.url}" target="_blank" rel="noopener">${il.label || "島內地圖 ↗"}</a>${il.note ? `<small>${il.note}</small>` : ""}`;
-    ilEl.hidden = false;
+    // 簡介卡內的文字連結已由右下角圓形按鈕取代，保留但不顯示
+    // 右下角的圓形按鈕
+    const fab = document.getElementById("island-fab");
+    fab.href = il.url;
+    fab.title = `${il.text || ""}${il.label || ""}（${il.note || "外部網站"}）`;
+    fab.setAttribute("aria-label", `${il.label || "島內地圖"}，${il.note || "外部網站"}，開新分頁`);
+    fab.hidden = false;
   }
 
   const introCard = document.querySelector(".intro-card");
   if (isMobile()) introCard.classList.add("is-collapsed");
+  // 手機版簡介卡橫跨底部，讓右下角按鈕浮在它上方
+  new ResizeObserver(() => document.documentElement.style.setProperty("--ic-h", `${introCard.offsetHeight}px`)).observe(introCard);
 
   const status = document.getElementById("player-status");
   const btnPlay = document.getElementById("btn-play");

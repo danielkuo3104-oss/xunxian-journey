@@ -548,3 +548,19 @@ body.is-playing .island-link, body.tl-open .island-link { display: none; }
 .island-hint a { display: flex; flex-direction: column; padding: 5px 10px; color: #f3b48c; font-weight: 700; font-size: 0.8rem; text-decoration: none; letter-spacing: 0.04em; }
 .island-hint a small { color: #cfc6b8; font-weight: 400; font-size: 0.68rem; }
 .island-hint a:hover { color: #fff; }
+/* 島內地圖：右下角圓形按鈕 */
+.island-fab {
+  position: absolute; right: var(--space-3); bottom: 34px; z-index: 860;
+  width: 60px; height: 60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--c-ink); color: #f3b48c; text-decoration: none;
+  font-family: var(--f-serif); font-weight: 700; font-size: 0.82rem; line-height: 1.25; letter-spacing: 0.08em;
+  box-shadow: 0 0 0 3px var(--c-accent), 0 4px 12px rgba(28, 26, 23, 0.25);
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast);
+}
+.island-fab:hover { transform: scale(1.08); background: var(--c-accent); color: #fff; }
+.island-fab:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; }
+body.is-playing .island-fab { opacity: 0.35; }
+@media (max-width: 720px) {
+  .island-fab { width: 52px; height: 52px; font-size: 0.74rem; right: var(--space-2); bottom: calc(var(--ic-h, 120px) + var(--space-2) + 10px); }
+}
