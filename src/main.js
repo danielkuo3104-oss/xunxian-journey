@@ -29,10 +29,7 @@ async function init() {
 
   // 島內地圖：外部網站的連結入口（內容不併入本站）
   const il = site.island_link;
-  const ilEl = document.querySelector(".island-link");
-  if (il?.url && ilEl) {
-    ilEl.innerHTML = `<span>${il.text || ""}</span><a href="${il.url}" target="_blank" rel="noopener">${il.label || "島內地圖 ↗"}</a>${il.note ? `<small>${il.note}</small>` : ""}`;
-    // 簡介卡內的文字連結已由右下角圓形按鈕取代，保留但不顯示
+  if (il?.url) {
     // 右下角的圓形按鈕
     const fab = document.getElementById("island-fab");
     fab.href = il.url;
