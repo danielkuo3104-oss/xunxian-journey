@@ -1,3 +1,4 @@
+import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./styles/main.css";
 import { TravelMap } from "./map.js";
@@ -25,6 +26,14 @@ async function init() {
   setupAbout(document.getElementById("about"), site.about);
   const copy = (site.about?.copyright || "").split("。")[0];
   if (copy) document.querySelector(".credits__copy").textContent = `　${copy}`;
+
+  // 島內地圖：外部網站的連結入口（內容不併入本站）
+  const il = site.island_link;
+  const ilEl = document.querySelector(".island-link");
+  if (il?.url && ilEl) {
+    ilEl.innerHTML = `<span>${il.text || ""}</span><a href="${il.url}" target="_blank" rel="noopener">${il.label || "島內地圖 ↗"}</a>${il.note ? `<small>${il.note}</small>` : ""}`;
+    ilEl.hidden = false;
+  }
 
   const introCard = document.querySelector(".intro-card");
   if (isMobile()) introCard.classList.add("is-collapsed");
@@ -101,6 +110,32 @@ async function init() {
       }
     },
   });
+
+  // 看臺灣島時跳出島內地圖的入口：放大到臺灣，或在世界視角游標停在臺灣上
+  if (il?.url && il.bounds) {
+    const lm = map.map;
+    const zone = L.latLngBounds(il.bounds);
+    const tip = L.tooltip({ permanent: true, interactive: true, direction: "right", className: "island-hint", offset: [8, 0] })
+      .setLatLng(il.hint_at || zone.getCenter())
+      .setContent(`<a href="${il.url}" target="_blank" rel="noopener"><small>${il.hint || "臺灣島內"}</small>${il.label || "島內地圖 ↗"}</a>`);
+    let hoverUntil = 0;
+    const sync = () => {
+      const near = lm.getZoom() >= (il.min_zoom || 4) && lm.getBounds().intersects(zone);
+      const show = !map.playing && (near || Date.now() < hoverUntil);
+      if (show && !lm.hasLayer(tip)) tip.addTo(lm);
+      else if (!show && lm.hasLayer(tip)) tip.remove();
+    };
+    lm.on("moveend zoomend", sync);
+    lm.getContainer().addEventListener("mousemove", (ev) => {
+      if (map.playing || lm.getZoom() >= (il.min_zoom || 4)) return;
+      if (zone.pad(0.4).contains(lm.mouseEventToLatLng(ev))) {
+        hoverUntil = Date.now() + 4000;
+        sync();
+        setTimeout(sync, 4100);
+      }
+    });
+    setInterval(sync, 1000);
+  }
 
   // 旅程時間軸
   const btnTimeline = document.getElementById("btn-timeline");

@@ -535,3 +535,16 @@ body.tl-open .leaflet-top.leaflet-left { left: var(--tl-w); }
 .ab-names { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .ab-names span { font-family: var(--f-serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.1em; }
 .ab-course-note { margin: var(--space-3) 0 0; font-size: 0.8rem; color: var(--c-muted); }
+/* 島內地圖（外部連結入口） */
+.island-link { margin: 0 0 var(--space-2); font-size: 0.82rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.island-link span { color: var(--c-muted); }
+.island-link a { color: var(--c-accent-dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
+.island-link a:hover { color: var(--c-ink); }
+.island-link small { font-size: 0.68rem; color: var(--c-muted); border: 1px solid var(--c-line); border-radius: 8px; padding: 0 6px; }
+body.is-playing .island-link, body.tl-open .island-link { display: none; }
+@media (max-width: 720px) { .island-link span { display: none; } }
+.leaflet-tooltip.island-hint { background: var(--c-ink); border: 0; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); padding: 0; animation: hint-in 0.4s ease-out; }
+.leaflet-tooltip.island-hint::before { border-right-color: var(--c-ink); }
+.island-hint a { display: flex; flex-direction: column; padding: 5px 10px; color: #f3b48c; font-weight: 700; font-size: 0.8rem; text-decoration: none; letter-spacing: 0.04em; }
+.island-hint a small { color: #cfc6b8; font-weight: 400; font-size: 0.68rem; }
+.island-hint a:hover { color: #fff; }
