@@ -261,7 +261,7 @@
       "mode": "land",
       "verified": true,
       "date": "1927-06-22",
-      "date_label": "1927 年 6 月 22 日首次抵達"
+      "date_label": "1927 年 6 月 22 日首次抵達（住 5 天）"
     },
     {
       "place": "london",
@@ -322,7 +322,7 @@
       "mode": "land",
       "verified": true,
       "date": "1927-10-03",
-      "date_label": "1927 年 10 月 3 日第二次抵達"
+      "date_label": "1927 年 10 月 3 日第二次抵達（住 4 天）"
     },
     {
       "place": "nancy",
@@ -444,7 +444,7 @@
       "mode": "land",
       "verified": true,
       "date": "1927-11-10",
-      "date_label": "1927 年 11 月 10 日第三次抵達"
+      "date_label": "1927 年 11 月 10 日第三次抵達（住 38 天）"
     },
     {
       "place": "lyon",
@@ -546,9 +546,9 @@
       "place": "paris",
       "phase": "europe",
       "mode": "land",
-      "verified": false,
+      "verified": true,
       "date": "1928-01-19",
-      "date_label": "1928 年 1 月 19 日第四次抵達（待查核）"
+      "date_label": "1928 年 1 月 19 日第四次抵達（住 18 天）"
     },
     {
       "place": "nice",
@@ -597,7 +597,7 @@
       "mode": "land",
       "verified": true,
       "date": "1928-02-27",
-      "date_label": "1928 年 2 月 27 日第五次抵達"
+      "date_label": "1928 年 2 月 27 日第五次抵達（住 16 天）"
     },
     {
       "place": "cherbourg",

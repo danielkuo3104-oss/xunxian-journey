@@ -68,7 +68,9 @@ export class Timeline {
       const [yy, mm] = ym.split("-").map(Number);
       const short = s.date ? `${+s.date.slice(5, 7)}/${+s.date.slice(8, 10)}` : (() => {
         const d = parseLabel(label, year);
-        return d && d.d ? `${d.m}/${d.d}` : "";
+        // 推算的日期加「≈」，和原文有寫的日期區分
+        if (label.includes("推算") && label.includes("之間")) return "推算";
+        return d && d.d ? `${label.includes("推算") ? "≈" : ""}${d.m}/${d.d}` : "";
       })();
       return {
         i,
@@ -153,7 +155,7 @@ export class Timeline {
       </div>
       <div class="tl-scroll">
         <ol class="tl-list">${rows}</ol>
-        <p class="tl-foot">日期依〈環球遊記〉原文與研究整理；標「—」的站原文沒寫日期，標「待查核」的是順序或日期尚未確認的路段。</p>
+        <p class="tl-foot">日期依〈環球遊記〉原文與研究整理；標「—」的站原文沒寫日期，標「推算」或「≈」的是依前後站推算的日期，標「待查核」的是順序或日期尚未確認的路段。</p>
       </div>`;
 
     const body = this.root.querySelector(".timeline__body");
